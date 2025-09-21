@@ -14,11 +14,9 @@ export default async function handleRegisterUser(
   email: string,
   password: string
 ): Promise<{ statusCode: number | string; message: string }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .post(
-      `http://${hostname}:3000/api/auth/register`,
+      `https://budgetbook-backend.vercel.app/api/auth/register`,
       {
         user_name: user_name,
         email: email,

@@ -14,10 +14,8 @@ export default async function getCategory(): Promise<{
   income_category_list: CategoryData[];
   expense_category_list: CategoryData[];
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
-    .get(`http://${hostname}:3000/api/category/get`, {
+    .get(`https://budgetbook-backend.vercel.app/api/category/get`, {
       withCredentials: true,
       headers: { 'Content-Type': 'application/json' },
     })

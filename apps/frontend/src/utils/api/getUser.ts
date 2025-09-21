@@ -15,10 +15,8 @@ export default async function getUser(): Promise<{
     password: string;
   } | null;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
-    .get(`http://${hostname}:3000/api/users/get`, {
+    .get(`https://budgetbook-backend.vercel.app/api/users/get`, {
       withCredentials: true,
       headers: { 'Content-Type': 'application/json' },
     })

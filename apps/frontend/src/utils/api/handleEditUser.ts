@@ -19,10 +19,8 @@ export default async function handleEditUser(userData: {
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
-    .patch(`http://${hostname}:3000/api/users/edit`, userData, {
+    .patch(`https://budgetbook-backend.vercel.app/api/users/edit`, userData, {
       withCredentials: true,
       headers: { 'Content-Type': 'application/json' },
     })

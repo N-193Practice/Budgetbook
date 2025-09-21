@@ -20,11 +20,9 @@ export default async function getDashboard(date: string): Promise<{
   daily_summary_array: DailySummary[] | null;
   monthly_summary: MonthlySummary | null;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .post(
-      `http://${hostname}:3000/api/dashboard/get`,
+      `https://budgetbook-backend.vercel.app/api/dashboard/get`,
       {
         date: date,
       },

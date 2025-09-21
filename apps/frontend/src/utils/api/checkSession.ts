@@ -11,11 +11,9 @@ export default async function checkSession(): Promise<{
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .post(
-      `http://${hostname}:3000/api/auth/check`,
+      `https://budgetbook-backend.vercel.app/api/auth/check`,
       /**
        * {},は入力値が無いことを意味する。
        * 省略した場合はBEはwithCredentialsなどの内容が入力値だと認識するため

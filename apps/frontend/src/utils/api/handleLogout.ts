@@ -10,11 +10,9 @@ export default async function handleLogout(): Promise<{
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .post(
-      `http://${hostname}:3000/api/auth/logout`,
+      `https://budgetbook-backend.vercel.app/api/auth/logout`,
       /**
        * {},は入力値が無いことを意味する。
        * 省略した場合はBEはwithCredentialsなどの内容が入力値だと認識するため

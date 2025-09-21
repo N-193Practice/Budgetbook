@@ -18,9 +18,8 @@ export default async function getBudgetbook(getBudgetbook: {
   message: string;
   budgetbook_array: budgetbookType[];
 }> {
-  const hostname = window.location.hostname;
   return await axios
-    .post(`http://${hostname}:3000/api/budgetbook/get`, getBudgetbook, {
+    .post(`https://budgetbook-backend.vercel.app/api/budgetbook/get`, getBudgetbook, {
       withCredentials: true,
       headers: { 'Content-Type': 'application/json' },
     })

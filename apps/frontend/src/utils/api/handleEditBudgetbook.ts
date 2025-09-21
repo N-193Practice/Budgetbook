@@ -29,11 +29,9 @@ export default async function handleEditBudgetbook(
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .patch(
-      `http://${hostname}:3000/api/budgetbook/edit/${id}`,
+      `https://budgetbook-backend.vercel.app/api/budgetbook/edit/${id}`,
       budgetbookData,
       {
         withCredentials: true,

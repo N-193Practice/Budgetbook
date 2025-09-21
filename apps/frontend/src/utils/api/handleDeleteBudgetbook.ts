@@ -12,10 +12,8 @@ export default async function handleDeleteBudgetbook(
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
-    .delete(`http://${hostname}:3000/api/budgetbook/delete`, {
+    .delete(`https://budgetbook-backend.vercel.app/api/budgetbook/delete`, {
       withCredentials: true,
       headers: { 'Content-Type': 'application/json' },
       data: {

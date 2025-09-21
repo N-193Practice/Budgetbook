@@ -10,11 +10,9 @@ export default async function handleDeleteUser(): Promise<{
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .delete(
-      `http://${hostname}:3000/api/users/delete`,
+      `https://budgetbook-backend.vercel.app/api/users/delete`,
       /**
        * deleteメソッドの引数はURLとConfigのみのためpostメソッドのように空の入力値が不要
        */
