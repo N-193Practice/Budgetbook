@@ -12,7 +12,8 @@
       "src": "apps/backend/src/server.ts",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["apps/backend/**", "packages/shared/**"]
+        "includeFiles": ["apps/backend/**", "packages/shared/**"],
+        "maxLambdaSize": "50mb"
       }
     }
   ],
