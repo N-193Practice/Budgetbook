@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../../../packages/shared/prisma/generated';
+import { PrismaClient } from '../generated';
 
 const prisma = new PrismaClient();
 

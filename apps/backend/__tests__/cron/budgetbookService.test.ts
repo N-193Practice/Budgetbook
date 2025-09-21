@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../../../packages/shared/prisma/generated';
+import { PrismaClient } from '../../src/generated';
 import { findBudgetbookByPeriod, deleteBudgetbookByPeriod } from '../../cron/service/budgetbookService';
 import { getAdminUserIds } from '../../prisma/seeds/seedUser';
 import { 

@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../../../packages/shared/prisma/generated';
+import { PrismaClient } from '../../src/generated';
 import { registerDeletelog, findDeletelogbyPeriod, deleteDeletelogByPeriod } from '../../cron/service/deletelogService';
 import { getAdminUserIds } from '../../prisma/seeds/seedUser';
 import { 

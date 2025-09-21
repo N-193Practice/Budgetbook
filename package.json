@@ -8,9 +8,11 @@
   "scripts": {
     "dev:frontend": "npm --w=apps/frontend run dev",
     "dev:backend": "npm --w=apps/backend run dev",
-    "build": "npm --w=apps/frontend run build",
+    "build": "npm run prisma:generate && npm --w=apps/frontend run build",
+    "vercel-build": "npm run prisma:generate && npm --w=apps/frontend run build",
     "build:frontend": "npm --w=apps/frontend run build",
-    "build:backend": "npm --w=apps/backend run build"
+    "build:backend": "npm --w=apps/backend run build",
+    "prisma:generate": "npm --w=apps/backend run prisma:generate"
   },
   "devDependencies": {
     "@types/papaparse": "^5.3.16"

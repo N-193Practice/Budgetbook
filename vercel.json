@@ -10,7 +10,11 @@
     },
     {
       "src": "apps/backend/src/server.ts",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["apps/backend/**", "packages/shared/**"],
+        "maxLambdaSize": "50mb"
+      }
     }
   ],
   "routes": [
