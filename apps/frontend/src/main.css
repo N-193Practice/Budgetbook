@@ -1,6 +1,9 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
+/* カスタムCSS変数 */
+:root {
   /* フォント設定 */
   --font-family: 'Noto Sans JP', system-ui, monospace, sans-serif;
 
@@ -25,7 +28,4 @@
   --color-category-blue: #8ebbff; /* 交通費・一時所得 */
   --color-category-purple: #e88eff; /* 住宅 */
   --color-category-gray: #d9d9d9; /* その他 および非活性のグレー */
-
-  --breakpoint-sm: 46.875rem; /* スマホ */
-  --breakpoint-2xl: 120rem; /* PC */
 }
