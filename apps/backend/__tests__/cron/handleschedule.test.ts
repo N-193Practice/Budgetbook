@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../../../packages/shared/prisma/generated';
+import { PrismaClient } from '../../src/generated';
 import { handleschedule } from '../../cron/handleschedule';
 import { getAdminUserIds } from '../../prisma/seeds/seedUser';
 import { 
