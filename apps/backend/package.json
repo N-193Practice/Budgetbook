@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "ts-node-dev --respawn src/server.ts",
     "build": "npx prisma generate && tsc",
+    "vercel-build": "npx prisma generate && tsc",
     "start": "node dist/server.js",
     "test": "jest",
     "test:watch": "jest --watch",
