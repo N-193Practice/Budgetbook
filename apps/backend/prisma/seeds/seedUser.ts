@@ -1,0 +1,74 @@
+import prisma from '../../src/config/prisma';
+
+export async function main() {
+  // ユーザー作成
+  await prisma.user.createMany({
+    data: [
+      {
+        user_name: 'admin1',
+        email: 'admin1@example.com',
+        password_hash:
+          'fae3b2133bde74c1bea5863f0b912eb8:d36da3dc519e65d8b1a8aaa3f14163d8',
+      },
+      {
+        user_name: 'admin2',
+        email: 'admin2@example.com',
+        password_hash:
+          'e0c0c38968f04929ca7c5a94abc0bfbf:17afac7ccdabc0e317e190f4456c9ef6',
+      },
+      {
+        user_name: 'admin3',
+        email: 'admin3@example.com',
+        password_hash:
+          '32a76866137f4db8fa43c66ca03d616f:be912ae86f7ce1aacb53a562f25e7e34',
+      },
+      {
+        user_name: 'admin4',
+        email: 'admin4@example.com',
+        password_hash:
+          'a47bd99d3fe9506a12122154c842560c:389dc4ebd21e12c2774a2de2fa52e763',
+      },
+      {
+        user_name: 'admin5',
+        email: 'admin5@example.com',
+        password_hash:
+          'f86a7d5c3cfb307bc1e45666b6b84b00:345771ca9cf01a23ce42f284eaae4066',
+      },
+    ],
+  });
+}
+
+// 既存のadmin1~5ユーザーIDを取得する関数（テスト用）
+export async function getAdminUserIds() {
+  const users = await prisma.user.findMany({
+    where: {
+      user_name: {
+        in: ['admin1', 'admin2', 'admin3', 'admin4', 'admin5']
+      }
+    },
+    select: {
+      id: true,
+      user_name: true
+    }
+  });
+  
+  return users.reduce((acc, user) => {
+    acc[user.user_name] = user.id;
+    return acc;
+  }, {} as Record<string, number>);
+}
+
+// 直接実行された場合のみmainを呼ぶ
+if (require.main === module) {
+  main()
+    .then(() => {
+      console.log('Database seeding completed successfully.');
+    })
+    .catch((e) => {
+      console.error(e);
+      process.exit(1);
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}
