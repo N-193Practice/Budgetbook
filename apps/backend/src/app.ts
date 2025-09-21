@@ -22,7 +22,7 @@ app.use(
       'http://localhost:5173', 
       'http://54.168.44.95:5173',
       'https://budgetbook-frontend.vercel.app',
-      'https://budgetbook-frontend-3ef08syej-ikumis-projects.vercel.app'
+      /^https:\/\/budgetbook-frontend.*\.vercel\.app$/
     ],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     preflightContinue: true,
