@@ -20,10 +20,9 @@ export default async function handleRegisterBudgetbook(
   statusCode: number | string;
   message: string;
 }> {
-  const hostname = window.location.hostname;
   return await axios
     .post(
-      `http://${hostname}:3000/api/budgetbook/register`,
+      `https://budgetbook-backend.vercel.app/api/budgetbook/register`,
       { budgetbook_array: budgetbook_array },
       {
         withCredentials: true,

@@ -12,11 +12,9 @@ export default async function handleLogin(
   email: string,
   password: string
 ): Promise<{ statusCode: number | string; message: string }> {
-  const hostname = window.location.hostname;
-
   return await axios
     .post(
-      `http://${hostname}:3000/api/auth/login`,
+      `https://budgetbook-backend.vercel.app/api/auth/login`,
       {
         email: email,
         password: password,
