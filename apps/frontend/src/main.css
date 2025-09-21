@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@theme {
+  /* フォント設定 */
+  --font-family: 'Noto Sans JP', system-ui, monospace, sans-serif;
+
+  /* 共通カラー */
+  --color-primary: #d3f5c9; /*  緑 */
+  --color-secondary: #00a835; /*  濃い緑 */
+  --color-drawer: #ecffe6; /* 薄い緑 */
+
+  --color-dark: #000000; /* 黒 */
+  --color-white: #ffffff; /* 白 */
+  --color-red: #ff5436; /* 赤 */
+  --color-blue: #689af8; /* 青 */
+  --color-yellow: #ffcd29; /* 黄色 */
+  --color-gray-dark: #8f8e8e; /* キャンセル および円グラフデータなしのグレー */
+
+  /* 支出・収入カテゴリーカラー */
+  --color-category-red: #ff8e8e; /* 食費・給料 */
+  --color-category-orange: #ffd28e; /* 日用品・年金 */
+  --color-category-yellow: #fff84e; /* 光熱費・おこづかい */
+  --color-category-green: #8effbb; /* 趣味・副業 */
+  --color-category-light-blue: #8efffe; /* 医療保険・不動産所得 */
+  --color-category-blue: #8ebbff; /* 交通費・一時所得 */
+  --color-category-purple: #e88eff; /* 住宅 */
+  --color-category-gray: #d9d9d9; /* その他 および非活性のグレー */
+
+  --breakpoint-sm: 46.875rem; /* スマホ */
+  --breakpoint-2xl: 120rem; /* PC */
+}

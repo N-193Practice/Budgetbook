@@ -1,0 +1,20 @@
+.fc-scrollgrid thead {
+  display: none;
+}
+.fc-scrollgrid thead * {
+  font-size: clamp(8px, 0.833vw, 16px) !important;
+}
+.fc-scrollgrid tbody * {
+  font-size: clamp(8px, 0.833vw, 16px) !important;
+}
+.fc-scroller {
+  overflow: hidden !important;
+}
+.fc-scrollgrid tbody a {
+  padding: 0 !important;
+}
+.fc-scrollgrid tbody td {
+  min-height: clamp(2vh, 1.56vw, 2.777vw) !important;
+  position: relative;
+  overflow: hidden;
+}

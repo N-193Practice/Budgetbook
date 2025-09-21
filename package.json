@@ -1,0 +1,15 @@
+{
+  "name": "budgetbook",
+  "private": true,
+  "workspaces": [
+    "apps/**",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:frontend": "npm --w=apps/frontend run dev",
+    "dev:backend": "npm --w=apps/backend run dev"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.16"
+  }
+}

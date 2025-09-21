@@ -1,0 +1,44 @@
+# 1. OS固有の一時ファイル
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+
+
+# 3. 依存関係・ビルド成果物
+node_modules/
+dist/
+build/
+*.js
+*.js.map
+*.d.ts
+*.log
+.vite/
+/packages/shared/prisma/generated/
+
+# 4. ログ・一時ファイル・キャッシュ
+*.log
+logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+tmp/
+temp/
+.cache/
+npm-cache/
+.parcel-cache/
+.turbo/
+
+# 5. Docker関連
+*.pid
+docker-compose.override.yml
+
+# 6. その他（バックアップや一時ファイル）
+*.bak
+*.swp
+.env
+
+# 各 workspace 内の package-lock.json は無視 (ルートで全体管理)
+apps/*/package-lock.json
+packages/*/package-lock.json

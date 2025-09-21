@@ -1,0 +1,50 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "ts-node-dev --respawn src/server.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:cron": "jest --testPathPattern=cron",
+    "test:integration": "jest --testPathPattern=integration",
+    "test:all": "jest",
+    "prisma:seed:dev:integrated": "ts-node prisma/seeds/seedIntegrated.ts",
+    "prisma:seed:dev:user": "ts-node prisma/seeds/seedUser.ts",
+    "prisma:seed:dev:deleteuser": "ts-node prisma/seeds/seedDeleteUser.ts",
+    "prisma:seed:dev:budgetbook": "ts-node prisma/seeds/seedBudgetbook.ts",
+    "prisma:seed:dev:log": "ts-node prisma/seeds/seedLog.ts"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seeds/seed.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/cors": "^2.8.18",
+    "@types/dotenv": "^6.1.1",
+    "@types/express": "^5.0.2",
+    "@types/jest": "^29.5.12",
+    "@types/node-cron": "^3.0.11",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "ts-node-dev": "^2.0.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2",
+    "@types/express-session": "^1.18.2",
+    "@types/passport": "^1.0.17",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "node-cron": "^4.2.1",
+    "passport": "^0.7.0",
+    "prisma": "^6.8.2",
+    "shared": "file:../../packages/shared",
+    "zod": "^4.0.5"
+  }
+}
