@@ -30,13 +30,7 @@ const allowlist = [
 const previewRegex = /^https:\/\/budgetbook-frontend.*\.vercel\.app$/;
 
 const corsOptions: cors.CorsOptions = {
-  origin(origin, callback) {
-    if (!origin) return callback(null, true); // curlや同一オリジンfetch等
-    if (allowlist.includes(origin) || previewRegex.test(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error(`CORS blocked: ${origin} not allowed`));
-  },
+  origin: true, // 一時的にすべてのオリジンを許可
   credentials: true,
   methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
