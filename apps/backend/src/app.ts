@@ -40,8 +40,7 @@ const corsOptions: cors.CorsOptions = {
 };
 
 app.use(cors(corsOptions));
-// Express 5では'*'パスが使えないため、具体的なパスを指定
-app.options('/api/*', cors(corsOptions));
+// Express 5ではapp.options()が使えないため、CORSミドルウェアでOPTIONSを処理
 
 // もし認証ミドルウェアがOPTIONSを弾くなら、その前に置く
 app.use((req, res, next) => {
