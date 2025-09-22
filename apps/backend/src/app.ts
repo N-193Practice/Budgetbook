@@ -103,6 +103,37 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+// 認証テスト用エンドポイント
+app.post('/api/test/register', async (req, res) => {
+  try {
+    const { user_name, email, password } = req.body;
+    console.log('Test register request:', { user_name, email, password: '***' });
+    
+    const prisma = (await import('./config/prisma')).default;
+    const result = await prisma.user.create({
+      data: {
+        user_name: user_name || 'test_user',
+        email: email || 'test@example.com',
+        password_hash: 'test_hash',
+      },
+    });
+    
+    res.json({ 
+      status: 'success', 
+      message: 'Test user created',
+      user_id: result.id,
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error('Test register error:', error);
+    res.status(500).json({ 
+      status: 'error', 
+      error: error instanceof Error ? error.message : 'Unknown error',
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
 /**
  * 定期処理
  * スケジュールの設定は '秒 分 時 日 月 曜日' を指定する
