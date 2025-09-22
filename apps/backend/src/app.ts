@@ -83,6 +83,26 @@ app.get('/', (_req, res) => {
   res.send('Hello from Express 5 + Node 22!');
 });
 
+// データベース接続テスト用エンドポイント
+app.get('/api/health', async (_req, res) => {
+  try {
+    const prisma = (await import('./config/prisma')).default;
+    await prisma.$connect();
+    res.json({ 
+      status: 'ok', 
+      database: 'connected',
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    res.status(500).json({ 
+      status: 'error', 
+      database: 'disconnected',
+      error: error instanceof Error ? error.message : 'Unknown error',
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
 /**
  * 定期処理
  * スケジュールの設定は '秒 分 時 日 月 曜日' を指定する
