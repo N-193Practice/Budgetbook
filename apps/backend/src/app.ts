@@ -15,20 +15,53 @@ declare module 'express-session' {
     user_id: number;
   }
 }
+
 const app = express();
-app.use(
-  cors({
-    origin: [
-      'http://localhost:5173', 
-      'http://54.168.44.95:5173',
-      'https://budgetbook-frontend.vercel.app',
-      'https://budgetbook-frontend-3ef08syej-ikumis-projects.vercel.app'
-    ],
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    preflightContinue: true,
-    credentials: true,
-  })
-);
+
+/** Vercel/プロキシ配下で secure cookie を有効にするため */
+app.set('trust proxy', 1);
+
+const allowlist = [
+  'http://localhost:5173',
+  'http://54.168.44.95:5173',
+  'https://budgetbook-frontend.vercel.app',
+];
+// Preview 環境（ブランチごと）を許可： budgetbook-frontend-*.vercel.app
+const previewRegex = /^https:\/\/budgetbook-frontend.*\.vercel\.app$/;
+
+const corsOptions: cors.CorsOptions = {
+  origin(origin, callback) {
+    if (!origin) return callback(null, true); // curlや同一オリジンfetch等
+    if (allowlist.includes(origin) || previewRegex.test(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked: ${origin} not allowed`));
+  },
+  credentials: true,
+  methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  // 重要: プリフライトをここで完結させる
+  preflightContinue: false,        // ← デフォルトに戻す
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions)); // ← これが無いとOPTIONSが404になりがち
+
+// もし認証ミドルウェアがOPTIONSを弾くなら、その前に置く
+app.use((req, res, next) => {
+  if (req.method === 'OPTIONS') {
+    // CORSミドルウェアが204を返すので基本到達しないが保険
+    res.sendStatus(204);
+    return;
+  }
+  next();
+});
+
+app.use(express.json());
+
+/** クロスサイトでセッションCookieを使う場合の必須設定 */
+const isProd = process.env.NODE_ENV === 'production';
 app.use(
   session({
     secret: 'your-secret',
@@ -38,13 +71,12 @@ app.use(
     cookie: {
       maxAge: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
       httpOnly: true,
-      secure: false,
-      sameSite: 'lax',
+      secure: isProd,                  // 本番(HTTPS)では true
+      sameSite: isProd ? 'none' : 'lax', // 別ドメイン間でCookie送受信するなら 'none'
       path: '/',
     },
   })
 );
-app.use(express.json());
 
 app.use('/api', authRoute);
 app.use('/api/users', userRoute);
