@@ -12,7 +12,15 @@ import {
 } from '../utils/validation';
 import { MESSAGES, ERROR_MESSAGES } from '../utils/message';
 import { encrypt, decrypt } from '../utils/crypto';
-import { // destroySession } from '../utils/// destroySession';
+import { res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return; } from '../utils/res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;';
 
 /**
  * BF-04 ユーザー情報取得API（マイページ表示用）
@@ -30,7 +38,11 @@ export function userController() {
       const userId = (req as any).user?.user_id;
 
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -58,7 +70,11 @@ export function userController() {
         },
       });
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
 
@@ -73,7 +89,11 @@ export function userController() {
       const userId = (req as any).user?.user_id;
 
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -85,17 +105,29 @@ export function userController() {
       const passwordResult = validatePassword(password);
 
       if (!usernameResult.success) {
-        // destroySession(req, res, `${MESSAGES.M03}(ユーザー名)`);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, `${MESSAGES.M03}(ユーザー名)`);
         return;
       }
 
       if (!emailResult.success) {
-        // destroySession(req, res, `${MESSAGES.M03}(メールアドレス)`);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, `${MESSAGES.M03}(メールアドレス)`);
         return;
       }
 
       if (!passwordResult.success) {
-        // destroySession(req, res, `${MESSAGES.M03}(パスワード)`);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, `${MESSAGES.M03}(パスワード)`);
         return;
       }
 
@@ -133,7 +165,11 @@ export function userController() {
 
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
 
@@ -151,25 +187,41 @@ export function userController() {
       //セッション取得・確認
       const userId = (req as any).user?.user_id;
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
       //ユーザー情報の取得
       const user = await findUserById(userId);
       if (!user) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
       //家計簿データの削除
       const deleteUserDataResult = await deleteBudgetbookWithUser(userId);
       if (deleteUserDataResult !== null) {
-        // destroySession(req, res, deleteUserDataResult);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, deleteUserDataResult);
         return;
       }
       //セッションの削除
       req.session.destroy((error) => {
         if (error) {
-          // destroySession(req, res, error);
+          res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
           return;
         }
         res.clearCookie('connect.sid', {
@@ -181,7 +233,11 @@ export function userController() {
         res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
       });
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
   // 関数群を返す

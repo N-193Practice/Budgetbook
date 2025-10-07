@@ -6,7 +6,15 @@ import {
 } from '../services/dashboardService';
 import { calculateTargetPeriod } from '../utils/calculateTargetPeriod';
 import { MESSAGES, ERROR_MESSAGES } from '../utils/message';
-import { // destroySession } from '../utils/// destroySession';
+import { res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return; } from '../utils/res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;';
 
 export function dashboardController() {
   /**
@@ -24,7 +32,11 @@ export function dashboardController() {
       const userId = (req as any).user?.user_id;
 
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -66,7 +78,11 @@ export function dashboardController() {
       });
       return;
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
       return;
     }
   };

@@ -15,7 +15,15 @@ import {
   updateBudgetbookById,
   deleteBudgetbookByIds,
 } from '../services/budgetbookService';
-import { // destroySession } from '../utils/// destroySession';
+import { res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return; } from '../utils/res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;';
 
 export function budgetbookController() {
   /**
@@ -37,15 +45,24 @@ export function budgetbookController() {
        */
       for (const validateArray of budgetbook_array) {
         if (validateDate(validateArray.occurred_date).success == false) {
-          // destroySession(req, res, `${MESSAGES.M03}(日付)`);
+          res.status(422).json({
+            statusCode: 422,
+            message: `${MESSAGES.M03}(日付)`
+          });
           return;
         }
         if (validateAmount(validateArray.amount).success == false) {
-          // destroySession(req, res, `${MESSAGES.M03}(金額)`);
+          res.status(422).json({
+            statusCode: 422,
+            message: `${MESSAGES.M03}(金額)`
+          });
           return;
         }
         if (validateComment(validateArray.comment).success == false) {
-          // destroySession(req, res, `${MESSAGES.M03}(備考)`);
+          res.status(422).json({
+            statusCode: 422,
+            message: `${MESSAGES.M03}(備考)`
+          });
           return;
         }
       }
@@ -79,13 +96,21 @@ export function budgetbookController() {
         budgetbook_array
       );
       if (transactionResult !== null) {
-        // destroySession(req, res, transactionResult);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, transactionResult);
         return;
       }
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
       return;
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
   /**
@@ -98,7 +123,11 @@ export function budgetbookController() {
     try {
       const userId = (req as any).user?.user_id;
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
       const { date, id } = req.body;
@@ -117,7 +146,11 @@ export function budgetbookController() {
         (date !== undefined && id !== undefined) ||
         (date == undefined && id == undefined)
       ) {
-        // destroySession(req, res, ERROR_MESSAGES.DUPLICATE_INPUT);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.DUPLICATE_INPUT);
         return;
       }
       /**
@@ -152,7 +185,11 @@ export function budgetbookController() {
         });
       }
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
 
@@ -175,13 +212,21 @@ export function budgetbookController() {
        */
       const dateResult = validateDate(occurred_date);
       if (!dateResult.success) {
-        // destroySession(req, res, `${MESSAGES.M03}(日付)`);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, `${MESSAGES.M03}(日付)`);
         return;
       }
 
       const amountResult = validateAmount(amount);
       if (!amountResult.success) {
-        // destroySession(req, res, `${MESSAGES.M03}(金額)`);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, `${MESSAGES.M03}(金額)`);
         return;
       }
 
@@ -199,7 +244,11 @@ export function budgetbookController() {
        */
       const userId = (req as any).user?.user_id;
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -259,7 +308,11 @@ export function budgetbookController() {
           updateData
         );
         if (updateResult !== null) {
-          // destroySession(req, res, updateResult);
+          res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, updateResult);
           return;
         }
       }
@@ -269,7 +322,11 @@ export function budgetbookController() {
        */
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
 
@@ -291,7 +348,11 @@ export function budgetbookController() {
        */
       const userId = (req as any).user?.user_id;
       if (!userId) {
-        // destroySession(req, res, ERROR_MESSAGES.SESSION);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -312,13 +373,21 @@ export function budgetbookController() {
         userId
       );
       if (deleteBudgetbookResult !== null) {
-        // destroySession(req, res, deleteBudgetbookResult);
+        res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, deleteBudgetbookResult);
         return;
       }
 
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
-      // destroySession(req, res, error);
+      res.status(422).json({
+          statusCode: 422,
+          message: 'バリデーションエラー'
+        });
+        return;(req, res, error);
     }
   };
 
