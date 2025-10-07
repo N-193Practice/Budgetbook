@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { apiCatchResponse } from '../apiCatchResponse';
+import { API_CONFIG } from './config';
 import type {
   CategoryArrays,
   DailySummary,
@@ -20,15 +21,30 @@ export default async function getDashboard(date: string): Promise<{
   daily_summary_array: DailySummary[] | null;
   monthly_summary: MonthlySummary | null;
 }> {
+  // JWTトークンを取得
+  const token = localStorage.getItem('jwt_token');
+  if (!token) {
+    return { 
+      statusCode: 401, 
+      message: 'No token found', 
+      category_arrays: { income_category_total_array: [], expense_category_total_array: [] },
+      daily_summary_array: null,
+      monthly_summary: null
+    };
+  }
+
   return await axios
     .post(
-      `https://budgetbook-backend.vercel.app/api/dashboard/get`,
+      `${API_CONFIG.BASE_URL}/api/dashboard/get`,
       {
         date: date,
       },
       {
-        withCredentials: true,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        timeout: API_CONFIG.TIMEOUT,
       }
     )
     .then((res) => res.data)

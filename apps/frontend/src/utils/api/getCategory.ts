@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { apiCatchResponse } from '../apiCatchResponse';
+import { API_CONFIG } from './config';
 import type { CategoryData } from 'shared';
 
 /**
@@ -14,10 +15,24 @@ export default async function getCategory(): Promise<{
   income_category_list: CategoryData[];
   expense_category_list: CategoryData[];
 }> {
+  // JWTトークンを取得
+  const token = localStorage.getItem('jwt_token');
+  if (!token) {
+    return { 
+      statusCode: 401, 
+      message: 'No token found', 
+      income_category_list: [], 
+      expense_category_list: [] 
+    };
+  }
+
   return await axios
-    .get(`https://budgetbook-backend.vercel.app/api/category/get`, {
-      withCredentials: true,
-      headers: { 'Content-Type': 'application/json' },
+    .get(`${API_CONFIG.BASE_URL}/api/category/get`, {
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      timeout: API_CONFIG.TIMEOUT,
     })
     .then((res) => res.data)
     .catch((error) => apiCatchResponse(error));
