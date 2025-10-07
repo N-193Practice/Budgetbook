@@ -9,6 +9,7 @@ import { findUserByEmail, registerUser } from '../services/authService';
 import { encrypt, decrypt } from '../utils/crypto';
 import { SESSION_CONSTANTS } from '../utils/sessionConstants';
 import { destroySession } from '../utils/destroySession';
+import { generateToken } from '../utils/jwt';
 /**
  * APIURL /api/auth/*で利用するコントローラー
  * 非同期処理のアロー関数式でBEを定義し、returnに定義した関数を追記する方法で実装する
@@ -60,18 +61,17 @@ export function authController() {
           return;
         } else {
           /**
-           * セッション作成
+           * JWTトークン生成
            */
-          req.session.user_id = getUserData.id;
+          const token = generateToken({
+            user_id: getUserData.id,
+            email: getUserData.email
+          });
           
-          // セッションを明示的に保存
-          req.session.save((err) => {
-            if (err) {
-              console.error('Session save error:', err);
-              destroySession(req, res, 'セッションの保存に失敗しました');
-              return;
-            }
-            res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
+          res.status(200).json({ 
+            statusCode: 200, 
+            message: MESSAGES.M01,
+            token: token
           });
           return;
         }
@@ -166,49 +166,31 @@ export function authController() {
     }
   };
   /**
-   * BF-13 セッション確認API
+   * BF-13 セッション確認API（JWT版）
    * @param { Request } req expressのリクエスト
    * @param { Response } res expressのレスポンス
    * @returns { Promise<void> } 何も返さない
    */
   const checkSession = (req: Request, res: Response): void => {
     try {
-      if (!req.session.user_id) {
+      // JWT認証ミドルウェアで既に認証済み
+      const user = (req as any).user;
+      if (!user) {
         res.status(401).json({ statusCode: 401, message: MESSAGES.M02 });
         return;
       }
 
-      /** ブラウザCookie更新（Max-Age / Expires を両方触る）**/
-      req.session.cookie.maxAge = SESSION_CONSTANTS.IDLE_TIMEOUT_MS;
-      // Expires も直接更新（ブラウザ実装差分対策）
-      req.session.cookie.expires = new Date(
-        Date.now() + SESSION_CONSTANTS.IDLE_TIMEOUT_MS
-      );
-
-      /** ストアTTLを延長 **/
-      req.session.touch();
-
-      /**
-       * 「セッションが変わった」と明示して Set-Cookie を必ず出させる
-       * （storeやバージョンによって cookie 更新だけだとヘッダが出ないケースの保険）
-       */
-      (req.session as any)[SESSION_CONSTANTS.RENEWED_KEY] = Date.now();
-
-      /** 保存して Set-Cookie を送る **/
-      req.session.save((error) => {
-        if (error) {
-          destroySession(req, res, error);
-          return;
-        }
-        res.status(200).json({
-          statusCode: 200,
-          message: MESSAGES.M01,
-          renewedMaxAgeMs: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
-          renewedUntil: Date.now() + SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
-        });
+      res.status(200).json({
+        statusCode: 200,
+        message: MESSAGES.M01,
+        user_id: user.user_id,
+        email: user.email
       });
     } catch (error) {
-      destroySession(req, res, error);
+      res.status(500).json({
+        statusCode: 500,
+        message: 'Internal Server Error'
+      });
     }
   };
   return {
