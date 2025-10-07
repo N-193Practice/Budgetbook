@@ -75,21 +75,28 @@ app.use(express.json());
 
 /** クロスサイトでセッションCookieを使う場合の必須設定 */
 const isProd = process.env.NODE_ENV === 'production';
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
-    resave: false,
-    saveUninitialized: false,
-    rolling: true, // セッションを自動更新
-    cookie: {
-      maxAge: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
-      httpOnly: true,
-      secure: isProd,                  // 本番(HTTPS)では true
-      sameSite: isProd ? 'none' : 'lax', // 別ドメイン間でCookie送受信するなら 'none'
-      path: '/',
-    },
-  })
-);
+
+// Vercelのサーバーレス環境ではセッションストアを無効化
+const sessionConfig: any = {
+  secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
+  resave: false,
+  saveUninitialized: false,
+  rolling: true, // セッションを自動更新
+  cookie: {
+    maxAge: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
+    httpOnly: true,
+    secure: isProd,                  // 本番(HTTPS)では true
+    sameSite: isProd ? 'none' : 'lax', // 別ドメイン間でCookie送受信するなら 'none'
+    path: '/',
+  },
+};
+
+// 本番環境ではセッションストアを無効化（Vercelのサーバーレス環境対応）
+if (isProd) {
+  sessionConfig.store = false; // セッションストアを無効化
+}
+
+app.use(session(sessionConfig));
 
 app.use('/api', authRoute);
 app.use('/api/users', userRoute);
