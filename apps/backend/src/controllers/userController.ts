@@ -33,7 +33,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -65,7 +65,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
 
@@ -84,7 +84,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -100,7 +100,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, `${MESSAGES.M03}(ユーザー名)`);
+        return; `${MESSAGES.M03}(ユーザー名)`);
         return;
       }
 
@@ -109,7 +109,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, `${MESSAGES.M03}(メールアドレス)`);
         return;
       }
 
@@ -118,7 +117,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, `${MESSAGES.M03}(パスワード)`);
         return;
       }
 
@@ -160,7 +158,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
 
@@ -182,7 +180,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
       //ユーザー情報の取得
@@ -192,7 +190,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
       //家計簿データの削除
@@ -202,7 +200,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, deleteUserDataResult);
+        return; deleteUserDataResult);
         return;
       }
       //セッションの削除
@@ -212,7 +210,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
           return;
         }
         res.clearCookie('connect.sid', {
@@ -228,7 +226,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
   // 関数群を返す

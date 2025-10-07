@@ -91,7 +91,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, transactionResult);
+        return; transactionResult);
         return;
       }
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
@@ -101,7 +101,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
   /**
@@ -118,7 +118,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
       const { date, id } = req.body;
@@ -141,7 +141,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.DUPLICATE_INPUT);
+        return; ERROR_MESSAGES.DUPLICATE_INPUT);
         return;
       }
       /**
@@ -180,7 +180,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
 
@@ -207,7 +207,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, `${MESSAGES.M03}(日付)`);
+        return; `${MESSAGES.M03}(日付)`);
         return;
       }
 
@@ -217,7 +217,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, `${MESSAGES.M03}(金額)`);
+        return; `${MESSAGES.M03}(金額)`);
         return;
       }
 
@@ -239,7 +239,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -303,7 +303,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, updateResult);
+        return; updateResult);
           return;
         }
       }
@@ -317,7 +317,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
 
@@ -343,7 +343,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, ERROR_MESSAGES.SESSION);
+        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -368,7 +368,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, deleteBudgetbookResult);
+        return; deleteBudgetbookResult);
         return;
       }
 
@@ -378,7 +378,7 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return;(req, res, error);
+        return; error);
     }
   };
 
