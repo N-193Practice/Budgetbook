@@ -17,17 +17,20 @@ export default async function checkSession(): Promise<{
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
+      // JWTトークンを取得
+      const token = localStorage.getItem('jwt_token');
+      if (!token) {
+        return { statusCode: 401, message: 'No token found' };
+      }
+
       const response = await axios.post(
         `${API_CONFIG.BASE_URL}/api/auth/check`,
-        /**
-         * {},は入力値が無いことを意味する。
-         * 省略した場合はBEはwithCredentialsなどの内容が入力値だと認識するため
-         * セッションが無いと認識されステータスコード401を返してしまう
-         */
         {},
         {
-          withCredentials: true,
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
           timeout: API_CONFIG.TIMEOUT,
         }
       );
