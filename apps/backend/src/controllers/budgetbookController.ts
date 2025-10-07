@@ -15,15 +15,6 @@ import {
   updateBudgetbookById,
   deleteBudgetbookByIds,
 } from '../services/budgetbookService';
-import { res.status(422).json({
-          statusCode: 422,
-          message: 'バリデーションエラー'
-        });
-        return; } from '../utils/res.status(422).json({
-          statusCode: 422,
-          message: 'バリデーションエラー'
-        });
-        return;';
 
 export function budgetbookController() {
   /**
