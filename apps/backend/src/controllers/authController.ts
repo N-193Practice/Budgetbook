@@ -63,7 +63,16 @@ export function authController() {
            * セッション作成
            */
           req.session.user_id = getUserData.id;
-          res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
+          
+          // セッションを明示的に保存
+          req.session.save((err) => {
+            if (err) {
+              console.error('Session save error:', err);
+              destroySession(req, res, 'セッションの保存に失敗しました');
+              return;
+            }
+            res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
+          });
           return;
         }
       }

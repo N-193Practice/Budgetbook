@@ -30,12 +30,31 @@ const allowlist = [
 const previewRegex = /^https:\/\/budgetbook-frontend.*\.vercel\.app$/;
 
 const corsOptions: cors.CorsOptions = {
-  origin: true, // 一時的にすべてのオリジンを許可
+  origin: (origin, callback) => {
+    // 開発環境ではすべてのオリジンを許可
+    if (!origin || process.env.NODE_ENV !== 'production') {
+      return callback(null, true);
+    }
+    
+    // 本番環境では許可されたオリジンのみ
+    const allowedOrigins = [
+      'https://budgetbook-frontend.vercel.app',
+      'https://budgetbook-frontend-*.vercel.app'
+    ];
+    
+    // Preview環境（ブランチごと）を許可
+    const previewRegex = /^https:\/\/budgetbook-frontend.*\.vercel\.app$/;
+    
+    if (allowedOrigins.includes(origin) || previewRegex.test(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  // 重要: プリフライトをここで完結させる
-  preflightContinue: false,        // ← デフォルトに戻す
+  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
+  preflightContinue: false,
   optionsSuccessStatus: 204,
 };
 
@@ -58,10 +77,10 @@ app.use(express.json());
 const isProd = process.env.NODE_ENV === 'production';
 app.use(
   session({
-    secret: 'your-secret',
+    secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
     resave: false,
     saveUninitialized: false,
-    rolling: false,
+    rolling: true, // セッションを自動更新
     cookie: {
       maxAge: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
       httpOnly: true,
@@ -81,6 +100,24 @@ app.use('/api/dashboard', dashboardRoute);
 // Expressの動作確認
 app.get('/', (_req, res) => {
   res.send('Hello from Express 5 + Node 22!');
+});
+
+// グローバルエラーハンドラー
+app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  console.error('Global error handler:', err);
+  res.status(500).json({
+    statusCode: 500,
+    message: 'Internal Server Error',
+    error: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
+  });
+});
+
+// 404ハンドラー
+app.use('*', (req, res) => {
+  res.status(404).json({
+    statusCode: 404,
+    message: 'Route not found'
+  });
 });
 
 // データベース接続テスト用エンドポイント
