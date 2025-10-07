@@ -15,7 +15,7 @@ import {
   updateBudgetbookById,
   deleteBudgetbookByIds,
 } from '../services/budgetbookService';
-import { destroySession } from '../utils/destroySession';
+import { // destroySession } from '../utils/// destroySession';
 
 export function budgetbookController() {
   /**
@@ -37,26 +37,30 @@ export function budgetbookController() {
        */
       for (const validateArray of budgetbook_array) {
         if (validateDate(validateArray.occurred_date).success == false) {
-          destroySession(req, res, `${MESSAGES.M03}(日付)`);
+          // destroySession(req, res, `${MESSAGES.M03}(日付)`);
           return;
         }
         if (validateAmount(validateArray.amount).success == false) {
-          destroySession(req, res, `${MESSAGES.M03}(金額)`);
+          // destroySession(req, res, `${MESSAGES.M03}(金額)`);
           return;
         }
         if (validateComment(validateArray.comment).success == false) {
-          destroySession(req, res, `${MESSAGES.M03}(備考)`);
+          // destroySession(req, res, `${MESSAGES.M03}(備考)`);
           return;
         }
       }
       /**
-       * セッション確認
+       * JWT認証確認
        */
-      const userId = req.session.user_id;
-      if (!userId) {
-        destroySession(req, res, ERROR_MESSAGES.SESSION);
+      const user = (req as any).user;
+      if (!user || !user.user_id) {
+        res.status(401).json({
+          statusCode: 401,
+          message: '認証が必要です'
+        });
         return;
       }
+      const userId = user.user_id;
       /**
        * ユーザー情報取得
        */
@@ -75,13 +79,13 @@ export function budgetbookController() {
         budgetbook_array
       );
       if (transactionResult !== null) {
-        destroySession(req, res, transactionResult);
+        // destroySession(req, res, transactionResult);
         return;
       }
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
       return;
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
     }
   };
   /**
@@ -92,9 +96,9 @@ export function budgetbookController() {
    */
   const getBudgetbook = async (req: Request, res: Response): Promise<void> => {
     try {
-      const userId = req.session.user_id;
+      const userId = (req as any).user?.user_id;
       if (!userId) {
-        destroySession(req, res, ERROR_MESSAGES.SESSION);
+        // destroySession(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
       const { date, id } = req.body;
@@ -113,7 +117,7 @@ export function budgetbookController() {
         (date !== undefined && id !== undefined) ||
         (date == undefined && id == undefined)
       ) {
-        destroySession(req, res, ERROR_MESSAGES.DUPLICATE_INPUT);
+        // destroySession(req, res, ERROR_MESSAGES.DUPLICATE_INPUT);
         return;
       }
       /**
@@ -148,7 +152,7 @@ export function budgetbookController() {
         });
       }
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
     }
   };
 
@@ -171,28 +175,31 @@ export function budgetbookController() {
        */
       const dateResult = validateDate(occurred_date);
       if (!dateResult.success) {
-        destroySession(req, res, `${MESSAGES.M03}(日付)`);
+        // destroySession(req, res, `${MESSAGES.M03}(日付)`);
         return;
       }
 
       const amountResult = validateAmount(amount);
       if (!amountResult.success) {
-        destroySession(req, res, `${MESSAGES.M03}(金額)`);
+        // destroySession(req, res, `${MESSAGES.M03}(金額)`);
         return;
       }
 
       const commentResult = validateComment(comment);
       if (!commentResult.success) {
-        destroySession(req, res, `${MESSAGES.M03}(備考)`);
+        res.status(422).json({
+          statusCode: 422,
+          message: `${MESSAGES.M03}(備考)`
+        });
         return;
       }
 
       /**
        * セッションからユーザーIDを取得する
        */
-      const userId = req.session.user_id;
+      const userId = (req as any).user?.user_id;
       if (!userId) {
-        destroySession(req, res, ERROR_MESSAGES.SESSION);
+        // destroySession(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -252,7 +259,7 @@ export function budgetbookController() {
           updateData
         );
         if (updateResult !== null) {
-          destroySession(req, res, updateResult);
+          // destroySession(req, res, updateResult);
           return;
         }
       }
@@ -262,7 +269,7 @@ export function budgetbookController() {
        */
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
     }
   };
 
@@ -282,9 +289,9 @@ export function budgetbookController() {
       /**
        * セッションからユーザーIDを取得する
        */
-      const userId = req.session.user_id;
+      const userId = (req as any).user?.user_id;
       if (!userId) {
-        destroySession(req, res, ERROR_MESSAGES.SESSION);
+        // destroySession(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -305,13 +312,13 @@ export function budgetbookController() {
         userId
       );
       if (deleteBudgetbookResult !== null) {
-        destroySession(req, res, deleteBudgetbookResult);
+        // destroySession(req, res, deleteBudgetbookResult);
         return;
       }
 
       res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
     }
   };
 

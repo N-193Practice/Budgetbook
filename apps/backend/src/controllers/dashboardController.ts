@@ -6,7 +6,7 @@ import {
 } from '../services/dashboardService';
 import { calculateTargetPeriod } from '../utils/calculateTargetPeriod';
 import { MESSAGES, ERROR_MESSAGES } from '../utils/message';
-import { destroySession } from '../utils/destroySession';
+import { // destroySession } from '../utils/// destroySession';
 
 export function dashboardController() {
   /**
@@ -21,10 +21,10 @@ export function dashboardController() {
       /**
        *セッションからユーザーIDを取得する
        */
-      const userId = req.session.user_id;
+      const userId = (req as any).user?.user_id;
 
       if (!userId) {
-        destroySession(req, res, ERROR_MESSAGES.SESSION);
+        // destroySession(req, res, ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -66,7 +66,7 @@ export function dashboardController() {
       });
       return;
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
       return;
     }
   };
