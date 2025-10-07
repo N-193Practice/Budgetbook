@@ -15,6 +15,7 @@
     "test:integration": "jest --testPathPattern=integration",
     "test:all": "jest",
     "prisma:generate": "npx prisma generate",
+    "prisma:deploy": "npx prisma migrate deploy",
     "prisma:seed:dev:integrated": "ts-node prisma/seeds/seedIntegrated.ts",
     "prisma:seed:dev:user": "ts-node prisma/seeds/seedUser.ts",
     "prisma:seed:dev:deleteuser": "ts-node prisma/seeds/seedDeleteUser.ts",
