@@ -197,24 +197,8 @@ export function userController() {
         });
         return;
       }
-      //セッションの削除
-      req.session.destroy((error) => {
-        if (error) {
-          res.status(422).json({
-          statusCode: 422,
-          message: 'バリデーションエラー'
-        });
-        return;
-          return;
-        }
-        res.clearCookie('connect.sid', {
-          path: '/',
-          httpOnly: true,
-          secure: false,
-          sameSite: 'lax',
-        });
-        res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
-      });
+      // JWT認証ではセッション削除は不要
+      res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
       res.status(422).json({
           statusCode: 422,

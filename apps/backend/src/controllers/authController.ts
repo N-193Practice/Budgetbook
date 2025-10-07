@@ -87,23 +87,10 @@ export function authController() {
    */
   const handleLogout = (req: Request, res: Response): void => {
     try {
-      req.session.destroy((error) => {
-        if (error) {
-          // destroySession(req, res, error, 500);
-          return;
-        }
-        res.clearCookie('connect.sid', {
-          path: '/',
-          httpOnly: true,
-          secure: false,
-          sameSite: 'lax',
-        });
-        res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
-        return;
-      });
+      // JWT認証ではセッション削除は不要
+      res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
     } catch (error) {
-      // destroySession(req, res, error);
-      return;
+      res.status(500).json({ statusCode: 500, message: 'Internal Server Error' });
     }
   };
   /**

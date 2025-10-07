@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import { MESSAGES } from '../utils/message';
 import { getCategory as getCategories } from '../services/categoryService';
-import { destroySession } from '../utils/destroySession';
 
 /**
  * APIURL /api/category/*で利用するコントローラー
@@ -35,7 +34,7 @@ export function categoryController() {
       /**
        * エラーの場合はセッション破棄を行う
        *  */
-      destroySession(req, res, error);
+      res.status(500).json({ statusCode: 500, message: 'Internal Server Error' });
       return;
     }
   };
