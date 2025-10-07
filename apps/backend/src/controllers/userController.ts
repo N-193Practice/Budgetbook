@@ -98,7 +98,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; `${MESSAGES.M03}(ユーザー名)`);
         return;
       }
 

@@ -204,7 +204,6 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; `${MESSAGES.M03}(日付)`);
         return;
       }
 
@@ -214,7 +213,6 @@ export function budgetbookController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; `${MESSAGES.M03}(金額)`);
         return;
       }
 
