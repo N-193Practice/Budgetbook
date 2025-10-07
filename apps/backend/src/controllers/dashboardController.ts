@@ -27,7 +27,6 @@ export function dashboardController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -73,7 +72,7 @@ export function dashboardController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; error);
+        return;
       return;
     }
   };

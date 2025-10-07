@@ -33,7 +33,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -65,7 +64,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; error);
+        return;
     }
   };
 
@@ -84,7 +83,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; ERROR_MESSAGES.SESSION);
         return;
       }
 
@@ -158,7 +156,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; error);
+        return;
     }
   };
 
@@ -180,7 +178,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; ERROR_MESSAGES.SESSION);
         return;
       }
       //ユーザー情報の取得
@@ -190,7 +187,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; ERROR_MESSAGES.SESSION);
         return;
       }
       //家計簿データの削除
@@ -200,7 +196,6 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; deleteUserDataResult);
         return;
       }
       //セッションの削除
@@ -210,7 +205,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; error);
+        return;
           return;
         }
         res.clearCookie('connect.sid', {
@@ -226,7 +221,7 @@ export function userController() {
           statusCode: 422,
           message: 'バリデーションエラー'
         });
-        return; error);
+        return;
     }
   };
   // 関数群を返す
