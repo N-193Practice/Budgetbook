@@ -1,20 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import cron from 'node-cron';
-import session from 'express-session';
 import authRoute from './routes/authRoute';
 import userRoute from './routes/userRoute';
 import categoryRoute from './routes/categoryRoute';
 import budgetbookRoute from './routes/budgetbookRoute';
 import dashboardRoute from './routes/dashboardRoute';
 import { handleschedule } from '../cron/handleschedule';
-import { SESSION_CONSTANTS } from './utils/sessionConstants';
 
-declare module 'express-session' {
-  interface SessionData {
-    user_id: number;
-  }
-}
+// JWT認証を使用するため、セッション関連の型定義は不要
 
 const app = express();
 
@@ -73,31 +67,8 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
-/** クロスサイトでセッションCookieを使う場合の必須設定 */
-const isProd = process.env.NODE_ENV === 'production';
-
-// 本番環境ではセッションを完全に無効化
-if (isProd) {
-  // 本番環境ではセッションを使用しない（JWT認証を使用）
-  console.log('Production environment: Session middleware disabled, using JWT authentication');
-} else {
-  // 開発環境でのみセッションを使用
-  app.use(
-    session({
-      secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
-      resave: false,
-      saveUninitialized: false,
-      rolling: true,
-      cookie: {
-        maxAge: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
-        httpOnly: true,
-        secure: false,
-        sameSite: 'lax',
-        path: '/',
-      },
-    })
-  );
-}
+// セッション設定を完全に削除（JWT認証を使用）
+console.log('Using JWT authentication, session middleware disabled');
 
 // デバッグ用エンドポイント
 app.get('/api/debug', (_req, res) => {

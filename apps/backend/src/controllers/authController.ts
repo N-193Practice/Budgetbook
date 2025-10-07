@@ -7,8 +7,6 @@ import {
 import { MESSAGES } from '../utils/message';
 import { findUserByEmail, registerUser } from '../services/authService';
 import { encrypt, decrypt } from '../utils/crypto';
-import { SESSION_CONSTANTS } from '../utils/sessionConstants';
-import { destroySession } from '../utils/destroySession';
 import { generateToken } from '../utils/jwt';
 /**
  * APIURL /api/auth/*で利用するコントローラー
@@ -28,11 +26,11 @@ export function authController() {
        * バリデーションチェック
        */
       if (validateEmail(email).success == false) {
-        destroySession(req, res, `${MESSAGES.M03}(メールアドレス)`);
+        // destroySession(req, res, `${MESSAGES.M03}(メールアドレス)`);
         return;
       }
       if (validatePassword(password).success == false) {
-        destroySession(req, res, `${MESSAGES.M03}(パスワード)`);
+        // destroySession(req, res, `${MESSAGES.M03}(パスワード)`);
         return;
       }
 
@@ -77,7 +75,7 @@ export function authController() {
         }
       }
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
     }
   };
   /**
@@ -91,7 +89,7 @@ export function authController() {
     try {
       req.session.destroy((error) => {
         if (error) {
-          destroySession(req, res, error, 500);
+          // destroySession(req, res, error, 500);
           return;
         }
         res.clearCookie('connect.sid', {
@@ -104,7 +102,7 @@ export function authController() {
         return;
       });
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
       return;
     }
   };
@@ -125,15 +123,15 @@ export function authController() {
        * バリデーションチェック
        */
       if (validateUserName(trimUserName).success == false) {
-        destroySession(req, res, `${MESSAGES.M03}(ユーザー名)`);
+        // destroySession(req, res, `${MESSAGES.M03}(ユーザー名)`);
         return;
       }
       if (validateEmail(email).success == false) {
-        destroySession(req, res, `${MESSAGES.M03}(メールアドレス)`);
+        // destroySession(req, res, `${MESSAGES.M03}(メールアドレス)`);
         return;
       }
       if (validatePassword(password).success == false) {
-        destroySession(req, res, `${MESSAGES.M03}(パスワード)`);
+        // destroySession(req, res, `${MESSAGES.M03}(パスワード)`);
         return;
       }
 
@@ -155,14 +153,14 @@ export function authController() {
           password_hash
         );
         if (registerResult !== null) {
-          destroySession(req, res, registerResult);
+          // destroySession(req, res, registerResult);
           return;
         }
         res.status(200).json({ statusCode: 200, message: MESSAGES.M01 });
         return;
       }
     } catch (error) {
-      destroySession(req, res, error);
+      // destroySession(req, res, error);
     }
   };
   /**
