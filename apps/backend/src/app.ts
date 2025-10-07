@@ -99,40 +99,7 @@ if (isProd) {
   );
 }
 
-app.use('/api', authRoute);
-app.use('/api/users', userRoute);
-app.use('/api/category', categoryRoute);
-app.use('/api/budgetbook', budgetbookRoute);
-app.use('/api/dashboard', dashboardRoute);
-
-// Expressの動作確認（Vercelでは/api/*にルーティングされるため、/api/healthを使用）
-app.get('/api', (_req, res) => {
-  res.json({ 
-    message: 'Hello from Express 5 + Node 22!',
-    environment: process.env.NODE_ENV,
-    timestamp: new Date().toISOString()
-  });
-});
-
-// グローバルエラーハンドラー
-app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  console.error('Global error handler:', err);
-  res.status(500).json({
-    statusCode: 500,
-    message: 'Internal Server Error',
-    error: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
-  });
-});
-
-// 404ハンドラー
-app.use((req, res) => {
-  res.status(404).json({
-    statusCode: 404,
-    message: 'Route not found'
-  });
-});
-
-// データベース接続テスト用エンドポイント
+// データベース接続テスト用エンドポイント（最初に定義）
 app.get('/api/health', async (_req, res) => {
   try {
     const prisma = (await import('./config/prisma')).default;
@@ -150,6 +117,39 @@ app.get('/api/health', async (_req, res) => {
       timestamp: new Date().toISOString()
     });
   }
+});
+
+// Expressの動作確認（Vercelでは/api/*にルーティングされるため、/api/healthを使用）
+app.get('/api', (_req, res) => {
+  res.json({ 
+    message: 'Hello from Express 5 + Node 22!',
+    environment: process.env.NODE_ENV,
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.use('/api', authRoute);
+app.use('/api/users', userRoute);
+app.use('/api/category', categoryRoute);
+app.use('/api/budgetbook', budgetbookRoute);
+app.use('/api/dashboard', dashboardRoute);
+
+// グローバルエラーハンドラー
+app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  console.error('Global error handler:', err);
+  res.status(500).json({
+    statusCode: 500,
+    message: 'Internal Server Error',
+    error: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
+  });
+});
+
+// 404ハンドラー（最後に定義）
+app.use((req, res) => {
+  res.status(404).json({
+    statusCode: 404,
+    message: 'Route not found'
+  });
 });
 
 // 認証テスト用エンドポイント
