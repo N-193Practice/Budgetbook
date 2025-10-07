@@ -105,9 +105,13 @@ app.use('/api/category', categoryRoute);
 app.use('/api/budgetbook', budgetbookRoute);
 app.use('/api/dashboard', dashboardRoute);
 
-// Expressの動作確認
-app.get('/', (_req, res) => {
-  res.send('Hello from Express 5 + Node 22!');
+// Expressの動作確認（Vercelでは/api/*にルーティングされるため、/api/healthを使用）
+app.get('/api', (_req, res) => {
+  res.json({ 
+    message: 'Hello from Express 5 + Node 22!',
+    environment: process.env.NODE_ENV,
+    timestamp: new Date().toISOString()
+  });
 });
 
 // グローバルエラーハンドラー
@@ -121,7 +125,7 @@ app.use((err: Error, req: express.Request, res: express.Response, next: express.
 });
 
 // 404ハンドラー
-app.use('*', (req, res) => {
+app.use((req, res) => {
   res.status(404).json({
     statusCode: 404,
     message: 'Route not found'
