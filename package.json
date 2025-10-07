@@ -1,20 +1,16 @@
 {
-  "name": "budgetbook",
-  "private": true,
-  "workspaces": [
-    "apps/**",
-    "packages/shared"
-  ],
+  "name": "budgetbook-app",
+  "version": "1.0.0",
+  "description": "Budget Book Application",
   "scripts": {
-    "dev:frontend": "npm --w=apps/frontend run dev",
-    "dev:backend": "npm --w=apps/backend run dev",
-    "build": "npm run prisma:generate && npm --w=apps/frontend run build",
-    "vercel-build": "npm run prisma:generate && npm --w=apps/frontend run build",
-    "build:frontend": "npm --w=apps/frontend run build",
-    "build:backend": "npm --w=apps/backend run build",
-    "prisma:generate": "npm --w=apps/backend run prisma:generate"
+    "build": "cd apps/backend && npm run prisma:generate && npm run vercel-build && cd ../frontend && npm run build",
+    "dev": "concurrently \"cd apps/backend && npm run dev\" \"cd apps/frontend && npm run dev\"",
+    "install:all": "npm install && cd apps/backend && npm install && cd ../frontend && npm install && cd ../../packages/shared && npm install"
   },
   "devDependencies": {
-    "@types/papaparse": "^5.3.16"
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
