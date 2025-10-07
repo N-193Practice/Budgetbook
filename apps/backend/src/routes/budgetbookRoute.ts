@@ -1,5 +1,6 @@
 import express from 'express';
 import { budgetbookController } from '../controllers/budgetbookController';
+import { authMiddleware } from '../middleware/authMiddleware';
 
 const router = express.Router();
 
@@ -9,9 +10,11 @@ const {
   handleEditBudgetbook,
   handleDeleteBudgetbook,
 } = budgetbookController();
-router.post('/register', handleRegisterBudgetbook);
-router.post('/get', getBudgetbook);
-router.patch('/edit/:id', handleEditBudgetbook);
-router.delete('/delete', handleDeleteBudgetbook);
+
+// すべての家計簿ルートに認証を適用
+router.post('/register', authMiddleware, handleRegisterBudgetbook);
+router.post('/get', authMiddleware, getBudgetbook);
+router.patch('/edit/:id', authMiddleware, handleEditBudgetbook);
+router.delete('/delete', authMiddleware, handleDeleteBudgetbook);
 
 export default router;

@@ -25,11 +25,16 @@ export default async function handleLogin(
           password: password,
         },
         {
-          withCredentials: true,
           headers: { 'Content-Type': 'application/json' },
           timeout: API_CONFIG.TIMEOUT,
         }
       );
+      
+      // JWTトークンをローカルストレージに保存
+      if (response.data.token) {
+        localStorage.setItem('jwt_token', response.data.token);
+      }
+      
       return response.data;
     } catch (error) {
       lastError = error;

@@ -1,20 +1,14 @@
 import express from 'express';
 import cors from 'cors';
 import cron from 'node-cron';
-import session from 'express-session';
 import authRoute from './routes/authRoute';
 import userRoute from './routes/userRoute';
 import categoryRoute from './routes/categoryRoute';
 import budgetbookRoute from './routes/budgetbookRoute';
 import dashboardRoute from './routes/dashboardRoute';
 import { handleschedule } from '../cron/handleschedule';
-import { SESSION_CONSTANTS } from './utils/sessionConstants';
 
-declare module 'express-session' {
-  interface SessionData {
-    user_id: number;
-  }
-}
+// JWT認証を使用するため、セッション関連の型定義は不要
 
 const app = express();
 
@@ -73,57 +67,15 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
-/** クロスサイトでセッションCookieを使う場合の必須設定 */
-const isProd = process.env.NODE_ENV === 'production';
+// セッション設定を完全に削除（JWT認証を使用）
+console.log('Using JWT authentication, session middleware disabled');
 
-// Vercelのサーバーレス環境ではセッションストアを無効化
-const sessionConfig: any = {
-  secret: process.env.SESSION_SECRET || 'your-secret-key-change-in-production',
-  resave: false,
-  saveUninitialized: false,
-  rolling: true, // セッションを自動更新
-  cookie: {
-    maxAge: SESSION_CONSTANTS.IDLE_TIMEOUT_MS,
-    httpOnly: true,
-    secure: isProd,                  // 本番(HTTPS)では true
-    sameSite: isProd ? 'none' : 'lax', // 別ドメイン間でCookie送受信するなら 'none'
-    path: '/',
-  },
-};
-
-// 本番環境ではセッションストアを無効化（Vercelのサーバーレス環境対応）
-if (isProd) {
-  sessionConfig.store = false; // セッションストアを無効化
-}
-
-app.use(session(sessionConfig));
-
-app.use('/api', authRoute);
-app.use('/api/users', userRoute);
-app.use('/api/category', categoryRoute);
-app.use('/api/budgetbook', budgetbookRoute);
-app.use('/api/dashboard', dashboardRoute);
-
-// Expressの動作確認
-app.get('/', (_req, res) => {
-  res.send('Hello from Express 5 + Node 22!');
-});
-
-// グローバルエラーハンドラー
-app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  console.error('Global error handler:', err);
-  res.status(500).json({
-    statusCode: 500,
-    message: 'Internal Server Error',
-    error: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
-  });
-});
-
-// 404ハンドラー
-app.use('*', (req, res) => {
-  res.status(404).json({
-    statusCode: 404,
-    message: 'Route not found'
+// デバッグ用エンドポイント
+app.get('/api/debug', (_req, res) => {
+  res.json({
+    message: 'Debug endpoint working',
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV
   });
 });
 
@@ -145,6 +97,39 @@ app.get('/api/health', async (_req, res) => {
       timestamp: new Date().toISOString()
     });
   }
+});
+
+// Expressの動作確認（Vercelでは/api/*にルーティングされるため、/api/healthを使用）
+app.get('/api', (_req, res) => {
+  res.json({ 
+    message: 'Hello from Express 5 + Node 22!',
+    environment: process.env.NODE_ENV,
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.use('/api', authRoute);
+app.use('/api/users', userRoute);
+app.use('/api/category', categoryRoute);
+app.use('/api/budgetbook', budgetbookRoute);
+app.use('/api/dashboard', dashboardRoute);
+
+// グローバルエラーハンドラー
+app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  console.error('Global error handler:', err);
+  res.status(500).json({
+    statusCode: 500,
+    message: 'Internal Server Error',
+    error: process.env.NODE_ENV === 'development' ? err.message : 'Something went wrong'
+  });
+});
+
+// 404ハンドラー（最後に定義）
+app.use((req, res) => {
+  res.status(404).json({
+    statusCode: 404,
+    message: 'Route not found'
+  });
 });
 
 // 認証テスト用エンドポイント

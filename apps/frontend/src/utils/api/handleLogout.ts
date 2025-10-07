@@ -1,5 +1,7 @@
 import axios from 'axios';
 import { apiCatchResponse } from '../apiCatchResponse';
+import { API_CONFIG } from './config';
+
 /**
  * AxiosをつかってBF-02(ユーザーログアウト)を呼び出す関数
  * @returns {{ statusCode: number | string; message: string }} BF-02のレスポンスを返す
@@ -10,30 +12,31 @@ export default async function handleLogout(): Promise<{
   statusCode: number | string;
   message: string;
 }> {
+  // JWTトークンを取得
+  const token = localStorage.getItem('jwt_token');
+  
   return await axios
     .post(
-      `https://budgetbook-backend.vercel.app/api/auth/logout`,
-      /**
-       * {},は入力値が無いことを意味する。
-       * 省略した場合はBEはwithCredentialsなどの内容が入力値だと認識するため
-       * セッションの破棄が行われずステータスコード200を返してしまう
-       */
+      `${API_CONFIG.BASE_URL}/api/auth/logout`,
       {},
       {
-        withCredentials: true,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          ...(token && { 'Authorization': `Bearer ${token}` })
+        },
+        timeout: API_CONFIG.TIMEOUT,
       }
     )
-    // .then((res) => res.data)
-    // .catch((error) => apiCatchResponse(error));
     .then((res) => {
       // 成功時のみフロントエンド側をクリア
       if (res.data.statusCode === 200) {
-        localStorage.clear();
+        localStorage.removeItem('jwt_token');
       }
       return res.data;
     })
     .catch((error) => {
+      // エラー時もローカルストレージをクリア
+      localStorage.removeItem('jwt_token');
       return apiCatchResponse(error);
     });
 }
