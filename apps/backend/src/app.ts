@@ -99,7 +99,16 @@ if (isProd) {
   );
 }
 
-// データベース接続テスト用エンドポイント（最初に定義）
+// デバッグ用エンドポイント
+app.get('/api/debug', (_req, res) => {
+  res.json({
+    message: 'Debug endpoint working',
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV
+  });
+});
+
+// データベース接続テスト用エンドポイント
 app.get('/api/health', async (_req, res) => {
   try {
     const prisma = (await import('./config/prisma')).default;

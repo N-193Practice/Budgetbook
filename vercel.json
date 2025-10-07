@@ -29,6 +29,5 @@
   ],
   "env": {
     "NODE_ENV": "production"
-  },
-  "buildCommand": "cd apps/backend && npm run prisma:generate && cd ../frontend && npm run build"
+  }
 }
