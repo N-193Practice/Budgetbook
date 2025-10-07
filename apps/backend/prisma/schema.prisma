@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated"
@@ -15,42 +9,41 @@ datasource db {
 }
 
 model User {
-  id            Int     @id @default(autoincrement())
-  user_name     String  @db.VarChar(10)
-  email         String  @unique @db.VarChar(254)
+  id            Int          @id @default(autoincrement())
+  user_name     String       @db.VarChar(10)
+  email         String       @unique @db.VarChar(254)
   password_hash String
-  budget_books       BudgetBook[]
+  budget_books  BudgetBook[]
 }
 
 model Type {
-  id         Int        @id
-  type       String     @db.VarChar(2)
-  categories Category[]
-  budget_books    BudgetBook[]
+  id           Int          @id
+  type         String       @db.VarChar(2)
+  budget_books BudgetBook[]
+  categories   Category[]
 }
 
 model Category {
-  id        Int      @id
-  type_id   Int
-  category  String   @db.VarChar(10)
-  type      Type     @relation(fields: [type_id], references: [id])
-  budget_books   BudgetBook[]
+  id           Int          @id
+  type_id      Int
+  category     String       @db.VarChar(10)
+  budget_books BudgetBook[]
+  type         Type         @relation(fields: [type_id], references: [id])
 }
 
 model BudgetBook {
-  id            Int       @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
   user_id       Int
   type_id       Int
   category_id   Int
-  amount        Int       @default(0)
-  comment       String?   @db.VarChar(16)
-  occurred_date DateTime  @db.Date
-  created_at    DateTime  @default(now())
-  updated_at    DateTime  @updatedAt
-
-  user     User     @relation(fields: [user_id], references: [id])
-  type     Type     @relation(fields: [type_id], references: [id])
-  category Category @relation(fields: [category_id], references: [id])
+  amount        Int      @default(0)
+  comment       String?  @db.VarChar(16)
+  occurred_date DateTime @db.Date
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+  category      Category @relation(fields: [category_id], references: [id])
+  type          Type     @relation(fields: [type_id], references: [id])
+  user          User     @relation(fields: [user_id], references: [id])
 }
 
 model DeleteLog {
@@ -59,10 +52,3 @@ model DeleteLog {
   message    String
   created_at DateTime @default(now())
 }
-
-
-
-
-
-
-
