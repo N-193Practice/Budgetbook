@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { apiCatchResponse } from '../apiCatchResponse';
+import { API_CONFIG } from './config';
 
 /**
  * AxiosをつかってBF-05(ユーザー編集)を呼び出す関数
@@ -19,10 +20,19 @@ export default async function handleEditUser(userData: {
   statusCode: number | string;
   message: string;
 }> {
+  // JWTトークンを取得
+  const token = localStorage.getItem('jwt_token');
+  if (!token) {
+    return { statusCode: 401, message: 'No token found' };
+  }
+
   return await axios
-    .patch(`https://budgetbook-backend.vercel.app/api/users/edit`, userData, {
-      withCredentials: true,
-      headers: { 'Content-Type': 'application/json' },
+    .patch(`${API_CONFIG.BASE_URL}/api/users/edit`, userData, {
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      timeout: API_CONFIG.TIMEOUT,
     })
     .then((res) => res.data)
     .catch((error) => apiCatchResponse(error));
