@@ -37,9 +37,21 @@ export const findUserByEmail = async (
   email: string;
   password_hash: string;
 } | null> => {
-  return await prisma.user.findFirst({
-    where: {
-      email: email,
-    },
-  });
+  try {
+    // タイムアウト設定を追加（10秒）
+    const timeoutPromise = new Promise((_, reject) => 
+      setTimeout(() => reject(new Error('Database query timeout')), 10000)
+    );
+    
+    const queryPromise = prisma.user.findFirst({
+      where: {
+        email: email,
+      },
+    });
+    
+    return await Promise.race([queryPromise, timeoutPromise]) as any;
+  } catch (error) {
+    console.error('Database query failed:', error);
+    throw error;
+  }
 };
