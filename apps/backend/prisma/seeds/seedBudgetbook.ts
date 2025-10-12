@@ -1292,7 +1292,7 @@ export async function getOldDataForDeletion() {
       type_id: 1,
       category_id: await getCategoryId('食費'),
       amount: 30000,
-      comment: '1年以上前の食費（削除対象）',
+      comment: '1年前食費削除',
       occurred_date: thirteenMonthsAgo,
     },
     {
@@ -1300,7 +1300,7 @@ export async function getOldDataForDeletion() {
       type_id: 1,
       category_id: await getCategoryId('交通費'),
       amount: 15000,
-      comment: '1年以上前の交通費（削除対象）',
+      comment: '1年前交通費削除',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth(), thirteenMonthsAgo.getDate() - 10),
     },
     // 1年以上前のデータ（削除対象）
@@ -1309,7 +1309,7 @@ export async function getOldDataForDeletion() {
       type_id: 0,
       category_id: await getCategoryId('給料'),
       amount: 200000,
-      comment: '1年以上前の給料（削除対象）',
+      comment: '1年前給料削除',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth() - 3, thirteenMonthsAgo.getDate()),
     },
     {
@@ -1317,7 +1317,7 @@ export async function getOldDataForDeletion() {
       type_id: 1,
       category_id: await getCategoryId('日用品'),
       amount: 25000,
-      comment: '1年以上前の日用品（削除対象）',
+      comment: '1年前日用品削除',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth() - 6, thirteenMonthsAgo.getDate()),
     },
     // admin3の削除対象データ
@@ -1326,7 +1326,7 @@ export async function getOldDataForDeletion() {
       type_id: 0,
       category_id: await getCategoryId('年金'),
       amount: 180000,
-      comment: '1年以上前の年金（削除対象）',
+      comment: '1年前年金削除',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth() - 12, thirteenMonthsAgo.getDate()),
     },
     {
@@ -1334,7 +1334,7 @@ export async function getOldDataForDeletion() {
       type_id: 1,
       category_id: await getCategoryId('光熱費・通信費'),
       amount: 35000,
-      comment: '1年以上前の光熱費（削除対象）',
+      comment: '1年前光熱費削除',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth() - 9, thirteenMonthsAgo.getDate()),
     },
     // 月末・月初のデータ（削除対象のぎりぎりのデータ）
@@ -1360,7 +1360,7 @@ export async function getOldDataForDeletion() {
       type_id: 1,
       category_id: await getCategoryId('食費'),
       amount: 4000,
-      comment: 'admin4食費（削除対象-1年以上前）',
+      comment: '4食費削除1年前',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth() - 8, thirteenMonthsAgo.getDate()),
     },
     {
@@ -1368,7 +1368,7 @@ export async function getOldDataForDeletion() {
       type_id: 1,
       category_id: await getCategoryId('交通費'),
       amount: 3500,
-      comment: 'admin5交通費（削除対象-1年以上前）',
+      comment: '5交通費削除1年前',
       occurred_date: new Date(thirteenMonthsAgo.getFullYear(), thirteenMonthsAgo.getMonth() - 5, thirteenMonthsAgo.getDate()),
     }
   ];
@@ -1510,7 +1510,7 @@ export async function getLargeBudgetBookData() {
       type_id: 1, // 支出
       category_id: categoryId,
       amount: 1000 + i * 10,
-      comment: `大量データ${i}（削除対象）`,
+      comment: `大量${i}`,
       occurred_date: thirteenMonthsAgo, // 1年以上前のデータ（削除対象）
     });
   }
@@ -1540,30 +1540,27 @@ export async function getBoundaryTestData() {
 
   return [
     {
-      id: 'bb-boundary-before',
       user_id: admin1Id,
       type_id: 1,
       category_id: foodCategoryId,
       amount: 1000,
-      comment: '1年前より1日古いデータ（削除対象）',
+      comment: '1年前-1日削除',
       occurred_date: oneDayBefore,
     },
     {
-      id: 'bb-boundary-exact',
       user_id: admin1Id,
       type_id: 1,
       category_id: foodCategoryId,
       amount: 1000,
-      comment: 'ちょうど1年前のデータ（削除対象）',
+      comment: 'ちょうど1年前削除',
       occurred_date: exactlyOneYearAgo,
     },
     {
-      id: 'bb-boundary-after',
       user_id: admin2Id,
       type_id: 1,
       category_id: foodCategoryId,
       amount: 1000,
-      comment: '1年前より1日新しいデータ（保持対象）',
+      comment: '1年前+1日保持',
       occurred_date: oneDayAfter,
     },
   ];
@@ -1592,7 +1589,7 @@ export async function getTransactionTestData() {
         type_id: 1,
         category_id: foodCategoryId,
         amount: 5000,
-        comment: 'トランザクションテスト用削除対象データ1',
+        comment: 'TX削除1',
         occurred_date: thirteenMonthsAgo,
       },
       {
@@ -1600,7 +1597,7 @@ export async function getTransactionTestData() {
         type_id: 1,
         category_id: transportCategoryId,
         amount: 3000,
-        comment: 'トランザクションテスト用削除対象データ2',
+        comment: 'TX削除2',
         occurred_date: thirteenMonthsAgo,
       },
     ],

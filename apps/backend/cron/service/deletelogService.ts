@@ -38,19 +38,20 @@ export const findDeletelogbyPeriod = async (
 /**
  * 削除日をもとに登録日時が削除日以前のログデータを一括削除する関数
  * @param { string | Date }period 削除日
- * @returns { Promise< null | unknown > } nullまたはエラーを返す
+ * @returns { Promise< { count: number } | null > } 削除件数またはnullを返す
  */
 export const deleteDeletelogByPeriod = async (
   period: string | Date
-): Promise<null | unknown> => {
+): Promise<{ count: number } | null> => {
   try {
-    await prisma.deleteLog.deleteMany({
+    const result = await prisma.deleteLog.deleteMany({
       where: {
         created_at: { lt: period },
       },
     });
-    return null;
+    return result;
   } catch (err) {
-    return err;
+    console.error('ログ削除処理エラー:', err);
+    throw err;
   }
 };

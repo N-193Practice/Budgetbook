@@ -25,21 +25,22 @@ export const findBudgetbookByPeriod = async (
 /**
  * 削除日をもとに登録日が削除日以前の家計簿データを一括削除する関数
  * @param { string | Date }period 削除日
- * @returns { Promise< null | unknown > } nullまたはエラーを返す
+ * @returns { Promise< { count: number } | null > } 削除件数またはnullを返す
  */
 export const deleteBudgetbookByPeriod = async (
   period: string | Date
-): Promise<null | unknown> => {
+): Promise<{ count: number } | null> => {
   try {
-    await prisma.$transaction(async (tx) => {
-      await tx.budgetBook.deleteMany({
+    const result = await prisma.$transaction(async (tx) => {
+      return await tx.budgetBook.deleteMany({
         where: {
           occurred_date: { lt: period },
         },
       });
     });
-    return null;
+    return result;
   } catch (err) {
-    return err;
+    console.error('削除処理エラー:', err);
+    throw err;
   }
 };

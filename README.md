@@ -70,7 +70,7 @@
 ### 開発環境
 ```bash
 # 依存関係のインストール
-npm run install:all
+npm install
 
 # 開発サーバーの起動
 npm run dev
@@ -79,8 +79,50 @@ npm run dev
 cd apps/backend && npm run prisma:deploy
 
 # テスト実行
-npm run test
+npm run test:all
 ```
+
+## 🧪 テスト
+
+このプロジェクトは包括的なテストスイートを備えています。
+
+### テストの種類
+- **Backend単体テスト (Jest)** - Services、Utils、Controllers、Middleware
+- **Shared Packageテスト (Jest)** - 共通ユーティリティと型
+- **Frontend E2Eテスト (Playwright)** - ブラウザ自動化テスト
+
+### クイックスタート
+
+#### Devcontainer環境の場合
+```bash
+# 🚀 3ステップで実行
+# 詳細は QUICKSTART_DEVCONTAINER.md を参照
+cd apps/backend
+npx prisma migrate deploy
+npm test
+```
+
+#### ローカル環境の場合
+```bash
+# テストデータベースのセットアップ
+createdb budgetbook_test
+
+# テスト実行
+npm run test:all
+```
+
+### 詳細ドキュメント
+- 📖 [TEST_README.md](./TEST_README.md) - テスト全般の詳細ガイド
+- 🐳 [DEVCONTAINER_TEST_SETUP.md](./DEVCONTAINER_TEST_SETUP.md) - Devcontainer環境の設定
+- 🚀 [QUICKSTART_DEVCONTAINER.md](./QUICKSTART_DEVCONTAINER.md) - 最短手順ガイド
+
+### テストカバレッジ
+```bash
+cd apps/backend
+npm run test:coverage
+```
+
+カバレッジレポートは `apps/backend/coverage/` に生成されます。
 
 ## 📊 プロジェクトの技術的ハイライト
 
@@ -131,3 +173,4 @@ npm run test
 - 🤖 **CI/CD** - 自動化されたデプロイメント
 
 ---
+

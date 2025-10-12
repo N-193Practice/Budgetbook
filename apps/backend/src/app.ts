@@ -17,7 +17,6 @@ app.set('trust proxy', 1);
 
 const allowlist = [
   'http://localhost:5173',
-  'http://54.168.44.95:5173',
   'https://budgetbook-frontend.vercel.app',
 ];
 // Preview 環境（ブランチごと）を許可： budgetbook-frontend-*.vercel.app
@@ -47,7 +46,8 @@ const corsOptions: cors.CorsOptions = {
   },
   credentials: true,
   methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie'],
+  // 開発環境での一時的なデバッグ用: すべてのヘッダーを許可
+  allowedHeaders: ['Content-Type', 'Authorization', 'Cookie', 'X-Test-Mode', 'x-test-mode'],
   preflightContinue: false,
   optionsSuccessStatus: 204,
 };

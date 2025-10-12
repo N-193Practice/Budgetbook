@@ -23,8 +23,7 @@ export async function getOldLogDataForDeletion() {
     const createdDate = new Date(adjustedYear, adjustedMonth, day);
     
     data.push({
-      level: i % 2 === 0 ? 'info' as const : 'error' as const,
-      message: `${adjustedYear}年${adjustedMonth + 1}月${day}日の${i % 2 === 0 ? '定期処理ログ' : 'エラーログ'}（削除対象）`,
+      message: `ログ${i}削除`,
       status: i % 2 === 0 ? 'completed' : 'failed',
       created_at: createdDate,
     });
@@ -57,8 +56,7 @@ export async function getRetentionLogData() {
     // 1年以内のデータのみを生成
     if (createdDate >= oneYearAgo) {
       data.push({
-        level: i % 2 === 0 ? 'info' as const : 'error' as const,
-        message: `${adjustedYear}年${adjustedMonth + 1}月${day}日の${i % 2 === 0 ? '定期処理ログ' : 'エラーログ'}（保持対象）`,
+        message: `ログ${i}保持`,
         status: i % 2 === 0 ? 'completed' : 'failed',
         created_at: createdDate,
       });
@@ -86,23 +84,17 @@ export async function getBoundaryLogData() {
 
   return [
     {
-      id: 'log-boundary-before',
-      level: 'info' as const,
-      message: '1年前より1日古いログ（削除対象）',
+      message: '1年前-1日削除L',
       status: 'completed',
       created_at: oneDayBefore,
     },
     {
-      id: 'log-boundary-exact',
-      level: 'error' as const,
-      message: 'ちょうど1年前のログ（削除対象）',
+      message: '1年前削除L',
       status: 'failed',
       created_at: exactlyOneYearAgo,
     },
     {
-      id: 'log-boundary-after',
-      level: 'info' as const,
-      message: '1年前より1日新しいログ（保持対象）',
+      message: '1年前+1日保持L',
       status: 'completed',
       created_at: oneDayAfter,
     },
@@ -127,14 +119,12 @@ export async function getTransactionLogData() {
     // 削除対象ログデータ（1年以上前）
     deletionLogs: [
       {
-        level: 'info' as const,
-        message: 'トランザクションテスト用削除対象ログ1',
+        message: 'TX削除ログ1',
         status: 'completed',
         created_at: thirteenMonthsAgo,
       },
       {
-        level: 'error' as const,
-        message: 'トランザクションテスト用削除対象ログ2',
+        message: 'TX削除ログ2',
         status: 'failed',
         created_at: thirteenMonthsAgo,
       },
@@ -142,14 +132,12 @@ export async function getTransactionLogData() {
     // 保持対象ログデータ（6ヶ月前）
     retentionLogs: [
       {
-        level: 'info' as const,
-        message: 'トランザクションテスト用保持対象ログ1',
+        message: 'TX保持ログ1',
         status: 'completed',
         created_at: sixMonthsAgo,
       },
       {
-        level: 'error' as const,
-        message: 'トランザクションテスト用保持対象ログ2',
+        message: 'TX保持ログ2',
         status: 'failed',
         created_at: sixMonthsAgo,
       },
