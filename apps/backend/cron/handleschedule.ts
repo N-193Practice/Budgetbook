@@ -40,13 +40,8 @@ export async function handleschedule(): Promise<void> {
      */
     const findBudgetbook = await findBudgetbookByPeriod(deletePeriod);
     const deleteBudgetbookResult = await deleteBudgetbookByPeriod(deletePeriod);
-    if (deleteBudgetbookResult !== null) {
-      console.error(MESSAGES.ERROR + deleteBudgetbookResult);
-      await registerDeletelog('error', MESSAGES.ERROR + deleteBudgetbookResult);
-      return;
-    }
-    if (findBudgetbook.length > 0) {
-      const deleteBudgetbookSuccessMessage = `家計簿データ${findBudgetbook.length}件削除しました`;
+    if (deleteBudgetbookResult && deleteBudgetbookResult.count > 0) {
+      const deleteBudgetbookSuccessMessage = `家計簿データ${deleteBudgetbookResult.count}件削除しました`;
       console.info(deleteBudgetbookSuccessMessage);
       await registerDeletelog('info', deleteBudgetbookSuccessMessage);
     } else {
@@ -61,13 +56,8 @@ export async function handleschedule(): Promise<void> {
      */
     const findDeletelog = await findDeletelogbyPeriod(deletePeriod);
     const deleteDeletelogResult = await deleteDeletelogByPeriod(deletePeriod);
-    if (deleteDeletelogResult !== null) {
-      console.error(MESSAGES.ERROR + deleteDeletelogResult);
-      await registerDeletelog('error', MESSAGES.ERROR + deleteDeletelogResult);
-      return;
-    }
-    if (findDeletelog.length > 0) {
-      const deleteDeletelogSuccessMessage = `ログデータ${findDeletelog.length}件削除しました`;
+    if (deleteDeletelogResult && deleteDeletelogResult.count > 0) {
+      const deleteDeletelogSuccessMessage = `ログデータ${deleteDeletelogResult.count}件削除しました`;
       console.info(deleteDeletelogSuccessMessage);
       await registerDeletelog('info', deleteDeletelogSuccessMessage);
     }

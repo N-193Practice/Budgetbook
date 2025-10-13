@@ -63,7 +63,27 @@ export const validatePassword = (
  */
 export const validateDate = (date: string): z.ZodSafeParseResult<Date> => {
   const regex = /^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
-  return zDate.safeParse(regex.test(date) ? new Date(date) : date);
+  if (!regex.test(date)) {
+    return { success: false, error: { issues: [{ message: 'Invalid date format' }] } } as any;
+  }
+  
+  // 日付の妥当性チェック
+  const [year, month, day] = date.split('-').map(Number);
+  
+  // 月の日数をチェック
+  const daysInMonth = new Date(year, month, 0).getDate();
+  if (day > daysInMonth) {
+    return { success: false, error: { issues: [{ message: 'Invalid date' }] } } as any;
+  }
+  
+  // Dateオブジェクトを作成
+  const parsedDate = new Date(date);
+  
+  if (isNaN(parsedDate.getTime())) {
+    return { success: false, error: { issues: [{ message: 'Invalid date' }] } } as any;
+  }
+  
+  return zDate.safeParse(parsedDate);
 };
 
 /**
@@ -81,4 +101,10 @@ export const validateAmount = (amount: number): z.ZodSafeParseResult<number> =>
  */
 export const validateComment = (
   comment: string | null
-): z.ZodSafeParseResult<string | null> => zComment.safeParse(comment);
+): { success: boolean; data?: string | null; error?: any } => {
+  if (comment === null) {
+    return { success: true, data: null };
+  }
+  const result = zComment.safeParse(comment);
+  return result as { success: boolean; data?: string | null; error?: any };
+};

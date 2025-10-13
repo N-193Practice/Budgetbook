@@ -1,0 +1,8 @@
+{
+  "playwright.headed": false,
+  "playwright.showTrace": false,
+  "playwright.baseURL": "http://localhost:5173",
+  "playwright.env": {
+    "PLAYWRIGHT_HEADLESS": "true"
+  }
+}

@@ -1,16 +1,41 @@
 {
-  "name": "budgetbook-app",
+  "name": "demo",
   "version": "1.0.0",
   "description": "Budget Book Application",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "build": "cd apps/backend && npm run prisma:generate && npm run vercel-build && cd ../frontend && npm run build",
-    "dev": "concurrently \"cd apps/backend && npm run dev\" \"cd apps/frontend && npm run dev\"",
-    "install:all": "npm install && cd apps/backend && npm install && cd ../frontend && npm install && cd ../../packages/shared && npm install"
+    "dev": "npm run dev --workspace=apps/backend & npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "build": "npm run build --workspaces",
+    "build:backend": "npm run build --workspace=apps/backend",
+    "build:frontend": "npm run build --workspace=apps/frontend",
+    "test": "npm run test --workspaces --if-present",
+    "test:all": "npm run test:backend && npm run test:shared && npm run test:e2e",
+    "test:backend": "npm run test --workspace=apps/backend",
+    "test:backend:watch": "npm run test:watch --workspace=apps/backend",
+    "test:backend:coverage": "npm run test:coverage --workspace=apps/backend",
+    "test:backend:cron": "npm run test:cron --workspace=apps/backend",
+    "test:backend:services": "npm run test:services --workspace=apps/backend",
+    "test:backend:controllers": "npm run test:controllers --workspace=apps/backend",
+    "test:backend:middleware": "npm run test:middleware --workspace=apps/backend",
+    "test:backend:utils": "npm run test:utils --workspace=apps/backend",
+    "test:shared": "npm run test --workspace=packages/shared",
+    "test:e2e": "npm run test:e2e --workspace=apps/frontend",
+    "test:e2e:ui": "npm run test:e2e:ui --workspace=apps/frontend",
+    "test:e2e:headed": "npm run test:e2e:headed --workspace=apps/frontend",
+    "test:e2e:debug": "npm run test:e2e:debug --workspace=apps/frontend",
+    "lint": "npm run lint --workspaces --if-present"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@playwright/test": "^1.48.2"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
   }
 }

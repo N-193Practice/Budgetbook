@@ -1,0 +1,778 @@
+{
+  "config": {
+    "configFile": "/workspaces/Demo/apps/frontend/playwright.config.ts",
+    "rootDir": "/workspaces/Demo/apps/frontend/__tests__/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/workspaces/Demo/apps/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspaces/Demo/apps/frontend/__tests__/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "3way",
+    "version": "1.56.0",
+    "workers": 1,
+    "webServer": {
+      "command": "VITE_API_BASE_URL=http://localhost:3000 npm run dev",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "VITE_API_BASE_URL": "http://localhost:3000"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "認証機能",
+          "file": "auth.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ログインページが表示される",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:41.286Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-22c98ee2538165f6f5cf",
+              "file": "auth.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "ログインフォームが存在する",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:41.597Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-7cbaf0b994a4ad12f08b",
+              "file": "auth.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "有効な認証情報でログインできる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3369,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Current URL: http://localhost:5173/\n"
+                        },
+                        {
+                          "text": "Email input visible: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "Password input visible: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "Login button visible: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "Login button enabled before wait: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "Login button enabled after wait: \u001b[33mtrue\u001b[39m\n"
+                        },
+                        {
+                          "text": "API Request: POST http://localhost:3000/api/auth/login\n"
+                        },
+                        {
+                          "text": "URL after click: http://localhost:5173/login\n"
+                        },
+                        {
+                          "text": "API Response: 200 http://localhost:3000/api/auth/login\n"
+                        },
+                        {
+                          "text": "API Request: POST http://localhost:3000/api/auth/check\n"
+                        },
+                        {
+                          "text": "Response Body: {\"statusCode\":200,\"message\":\"成功しました\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJlbWFpbCI6ImFkbWluMUBleGFtcGxlLmNvbSIsImlhdCI6MTc2MDIzODM0MiwiZXhwIjoxNzYwMjQxOTQyfQ.iUnuZWcMW-DvKoZOMZFvz_780ZztrP0WiR1dOboZniA\"}\n"
+                        },
+                        {
+                          "text": "API Response: 200 http://localhost:3000/api/auth/check\n"
+                        },
+                        {
+                          "text": "Response Body: {\"statusCode\":200,\"message\":\"成功しました\",\"user_id\":1,\"email\":\"admin1@example.com\"}\n"
+                        },
+                        {
+                          "text": "API Request: POST http://localhost:3000/api/dashboard/get\n"
+                        },
+                        {
+                          "text": "API Request: POST http://localhost:3000/api/auth/check\n"
+                        },
+                        {
+                          "text": "API Request: POST http://localhost:3000/api/dashboard/get\n"
+                        },
+                        {
+                          "text": "API Request: GET http://localhost:3000/api/users/get\n"
+                        },
+                        {
+                          "text": "API Response: 200 http://localhost:3000/api/dashboard/get\n"
+                        },
+                        {
+                          "text": "API Response: 200 http://localhost:3000/api/auth/check\n"
+                        },
+                        {
+                          "text": "API Response: 200 http://localhost:3000/api/dashboard/get\n"
+                        },
+                        {
+                          "text": "API Response: 200 http://localhost:3000/api/users/get\n"
+                        },
+                        {
+                          "text": "Response Body: {\"statusCode\":200,\"message\":\"成功しました\",\"category_arrays\":{\"income_category_total_array\":[],\"expense_category_total_array\":[]},\"daily_summary_array\":[],\"monthly_summary\":{\"income\":0,\"expense\":0,\"balance\":0}}\n"
+                        },
+                        {
+                          "text": "Response Body: {\"statusCode\":200,\"message\":\"成功しました\",\"user_id\":1,\"email\":\"admin1@example.com\"}\n"
+                        },
+                        {
+                          "text": "Response Body: {\"statusCode\":200,\"message\":\"成功しました\",\"category_arrays\":{\"income_category_total_array\":[],\"expense_category_total_array\":[]},\"daily_summary_array\":[],\"monthly_summary\":{\"income\":0,\"expense\":0,\"balance\":0}}\n"
+                        },
+                        {
+                          "text": "Response Body: {\"statusCode\":200,\"message\":\"成功しました\",\"user\":{\"user_name\":\"admin1\",\"mail\":\"admin1@example.com\",\"password\":\"admin1dayo\"}}\n"
+                        },
+                        {
+                          "text": "API Requests made: [\n  \u001b[32m'POST http://localhost:3000/api/auth/login'\u001b[39m,\n  \u001b[32m'POST http://localhost:3000/api/auth/check'\u001b[39m,\n  \u001b[32m'POST http://localhost:3000/api/dashboard/get'\u001b[39m,\n  \u001b[32m'POST http://localhost:3000/api/auth/check'\u001b[39m,\n  \u001b[32m'POST http://localhost:3000/api/dashboard/get'\u001b[39m,\n  \u001b[32m'GET http://localhost:3000/api/users/get'\u001b[39m\n]\n"
+                        },
+                        {
+                          "text": "Final URL after wait: http://localhost:5173/\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:41.794Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-337761f7f3fefe8fef7f",
+              "file": "auth.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "無効なメールアドレスでログインに失敗する",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4189,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:45.171Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-fd42f5a464f4a1cdaae1",
+              "file": "auth.spec.ts",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "無効なパスワードでログインに失敗する",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4141,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:49.368Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-1498d01ab64d89ab978f",
+              "file": "auth.spec.ts",
+              "line": 154,
+              "column": 3
+            },
+            {
+              "title": "新規ユーザー登録ページに遷移できる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "/workspaces/Demo/apps/frontend/__tests__/e2e/auth.spec.ts",
+                        "line": 183,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 209,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:53.515Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "location": {
+                            "file": "/workspaces/Demo/apps/frontend/__tests__/e2e/auth.spec.ts",
+                            "line": 183,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-74444575ce786a993cff",
+              "file": "auth.spec.ts",
+              "line": 174,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "ログアウト機能",
+          "file": "auth.spec.ts",
+          "line": 199,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ログアウトできる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 364,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:53.728Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d748ac400d08b85935ef-46b0bd3af2ea4a2fca57",
+              "file": "auth.spec.ts",
+              "line": 222,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "budgetbook.spec.ts",
+      "file": "budgetbook.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "家計簿機能",
+          "file": "budgetbook.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "家計簿一覧ページが表示される",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:54.102Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-4bf21642d19d6fd874ba",
+              "file": "budgetbook.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "家計簿データが表示される",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 357,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:54.468Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-16b931d42677c512e5d8",
+              "file": "budgetbook.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "新規家計簿データを登録できる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:54.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-d31b13b0ad412ef0c2d7",
+              "file": "budgetbook.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "家計簿データを編集できる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:55.198Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-a32f5d8992ec63136632",
+              "file": "budgetbook.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "家計簿データを削除できる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:55.563Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-7c145e374dded36bc1fd",
+              "file": "budgetbook.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "月を切り替えてデータを表示できる",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 362,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:55.914Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-60344ae5c80276286e62",
+              "file": "budgetbook.spec.ts",
+              "line": 83,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "ダッシュボード機能",
+          "file": "budgetbook.spec.ts",
+          "line": 94,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ダッシュボードが表示される",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:56.280Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-c1739c6cc01f1701e77b",
+              "file": "budgetbook.spec.ts",
+              "line": 112,
+              "column": 3
+            },
+            {
+              "title": "収入・支出のサマリーが表示される",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 347,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:56.629Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-06d9944e96bd6e22252c",
+              "file": "budgetbook.spec.ts",
+              "line": 120,
+              "column": 3
+            },
+            {
+              "title": "グラフが表示される",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 363,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-10-12T03:05:56.981Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e08fb850613d1c6d7795-f8de977f4bc208a838cb",
+              "file": "budgetbook.spec.ts",
+              "line": 126,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-10-12T03:05:40.257Z",
+    "duration": 17114.333000000002,
+    "expected": 15,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

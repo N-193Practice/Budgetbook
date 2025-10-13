@@ -70,7 +70,7 @@
 ### 開発環境
 ```bash
 # 依存関係のインストール
-npm run install:all
+npm install
 
 # 開発サーバーの起動
 npm run dev
@@ -79,8 +79,50 @@ npm run dev
 cd apps/backend && npm run prisma:deploy
 
 # テスト実行
-npm run test
+npm run test:all
 ```
+
+## 🧪 テスト
+
+このプロジェクトは包括的なテストスイートを備えています。
+
+### テストの種類
+- **Backend単体テスト (Jest)** - Services、Utils、Controllers、Middleware
+- **Shared Packageテスト (Jest)** - 共通ユーティリティと型
+- **Frontend E2Eテスト (Playwright)** - ブラウザ自動化テスト
+
+### クイックスタート
+
+#### Devcontainer環境の場合
+```bash
+# 🚀 3ステップで実行
+# 詳細は QUICKSTART_DEVCONTAINER.md を参照
+cd apps/backend
+npx prisma migrate deploy
+npm test
+```
+
+#### ローカル環境の場合
+```bash
+# テストデータベースのセットアップ
+createdb budgetbook_test
+
+# テスト実行
+npm run test:all
+```
+
+### 詳細ドキュメント
+- 📖 [TEST_README.md](./TEST_README.md) - テスト全般の詳細ガイド
+- 🐳 [DEVCONTAINER_TEST_SETUP.md](./DEVCONTAINER_TEST_SETUP.md) - Devcontainer環境の設定
+- 🚀 [QUICKSTART_DEVCONTAINER.md](./QUICKSTART_DEVCONTAINER.md) - 最短手順ガイド
+
+### テストカバレッジ
+```bash
+cd apps/backend
+npm run test:coverage
+```
+
+カバレッジレポートは `apps/backend/coverage/` に生成されます。
 
 ## 📊 プロジェクトの技術的ハイライト
 
@@ -129,5 +171,98 @@ npm run test
 - 🔒 **セキュリティ強化** - 追加のセキュリティ機能
 - 📱 **モバイルアプリ** - React Nativeでのネイティブアプリ開発
 - 🤖 **CI/CD** - 自動化されたデプロイメント
+
+## 📖 使い方ガイド
+
+### 🎯 アプリケーションの概要
+
+BudgetBookは、シンプルで直感的な家計簿管理アプリケーションです。収入と支出を記録し、視覚的なダッシュボードで家計の状況を把握できます。
+
+### 🗄️ データベース構造
+
+アプリケーションは以下の5つのテーブルで構成されています：
+
+![データベーススキーマ](./docs/database-schema.png)
+
+- **User** - ユーザー情報（名前、メールアドレス、パスワード）
+- **BudgetBook** - 家計簿データ（収支記録）
+- **Category** - カテゴリ情報（食費、趣味など）
+- **Type** - 種別情報（収入・支出）
+- **DeleteLog** - 削除ログ
+
+### 🏠 ダッシュボード（ホーム画面）
+
+ログイン後、以下のようなダッシュボードが表示されます：
+
+![ダッシュボード画面](./docs/dashboard.png)
+
+**主な機能：**
+- 📊 **円グラフ** - 支出の内訳を視覚的に表示
+- 📅 **カレンダー** - 日別の収支を確認
+- 💰 **サマリー** - 月間の収入・支出・収支の合計
+- 📋 **カテゴリ内訳** - 各カテゴリごとの支出額
+
+### 📊 データエクスポート機能
+
+家計簿データをCSV形式でダウンロードできます：
+
+![CSVダウンロードデータ](./docs/csv-export.png)
+
+**エクスポートされる情報：**
+- 日付
+- 種別（収入・支出）
+- カテゴリ
+- 金額
+- 備考
+
+### 🔑 このアプリへのアクセス
+
+#### アクセスURL
+
+**PC（Chrome推奨）:**
+```
+https://budgetbook-frontend.vercel.app
+```
+
+**PC（Safari）:**
+```
+https://budgetbook-frontend-git-feature-budgetbook-ikumis-projects.vercel.app/login
+```
+
+**スマートフォン（iOS）:**
+```
+https://budgetbook-frontend.vercel.app
+```
+
+#### テストユーザー情報
+
+| 項目 | 値 |
+|------|-----|
+| **名前** | test |
+| **メールアドレス** | test@example.com |
+| **パスワード** | 12345678 |
+
+### 📱 使用方法
+
+1. **ログイン**
+   - 上記のテストユーザー情報でログイン
+
+2. **家計簿登録**
+   - ダッシュボードから「家計簿詳細一覧」を選択
+   - 収入・支出の詳細を入力・登録
+
+3. **データ確認**
+   - ホーム画面で円グラフとカレンダーでデータを確認
+   - 月別の収支サマリーを確認
+
+4. **データエクスポート**
+   - 家計簿詳細一覧からCSVダウンロード機能を使用
+
+### 🎨 UI/UXの特徴
+
+- **レスポンシブデザイン** - PC・スマートフォン両対応
+- **直感的な操作** - シンプルで分かりやすいインターフェース
+- **視覚的なデータ表示** - 円グラフとカレンダーによる直感的な可視化
+- **リアルタイム更新** - データ登録後の即座な反映
 
 ---

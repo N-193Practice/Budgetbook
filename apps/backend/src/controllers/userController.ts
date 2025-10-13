@@ -76,9 +76,20 @@ export function userController() {
    */
   const handleEditUser = async (req: Request, res: Response): Promise<void> => {
     try {
+      console.log('🔍 User Edit Controller - Request received:', {
+        method: req.method,
+        url: req.url,
+        hasUser: !!(req as any).user,
+        userId: (req as any).user?.user_id,
+        headers: {
+          authorization: req.headers.authorization ? 'Bearer token provided' : 'No authorization header'
+        }
+      });
+
       const userId = (req as any).user?.user_id;
 
       if (!userId) {
+        console.log('❌ User Edit Controller - No userId found');
         res.status(422).json({
           statusCode: 422,
           message: 'バリデーションエラー'
