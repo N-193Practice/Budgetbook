@@ -222,12 +222,7 @@ BudgetBookは、シンプルで直感的な家計簿管理アプリケーショ�
 https://budgetbook-frontend.vercel.app
 ```
 
-**PC（Safari）:**
-```
-https://budgetbook-frontend-git-feature-budgetbook-ikumis-projects.vercel.app/login
-```
-
-**スマートフォン（iOS）:**
+**スマートフォン:**
 ```
 https://budgetbook-frontend.vercel.app
 ```
