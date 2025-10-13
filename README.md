@@ -78,8 +78,6 @@ npm run dev
 # データベースマイグレーション
 cd apps/backend && npm run prisma:deploy
 
-# テスト実行
-npm run test:all
 ```
 
 ## 🧪 テスト
